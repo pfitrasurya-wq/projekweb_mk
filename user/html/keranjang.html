@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!-- ========================================================================
+     FRAYO — Halaman Keranjang Belanja (user/html/keranjang.html)
+     Menampilkan daftar item yang dipilih dari localStorage dengan dua tampilan:
+     kosong (empty state) dan terisi lengkap dengan pengatur jumlah & subtotal.
+     ======================================================================== -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -7,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/index.css">
   <link rel="stylesheet" href="../css/keranjang.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header class="site-header site-header--bordered">
     <div class="header-inner">
-      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+      <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -25,7 +30,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="../../index.html" class="nav-link">Beranda</a>
         <a href="katalog.html" class="nav-link">Katalog</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
@@ -60,27 +65,27 @@
 
   <main class="cart-page">
     <div class="container">
-      <!-- Breadcrumb -->
+      <!-- Navigasi Breadcrumb -->
       <nav class="cart-breadcrumb" aria-label="Breadcrumb">
-        <a href="dashboard.html">BERANDA</a>
+        <a href="../../index.html">BERANDA</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <span class="breadcrumb-current" aria-current="page">KERANJANG</span>
       </nav>
 
-      <!-- Page Title -->
+      <!-- Judul Halaman & Total Jumlah Produk -->
       <header class="cart-header">
         <p class="section-eyebrow" id="cart-count-eyebrow">0 PRODUK</p>
         <h1 class="cart-title">Keranjang</h1>
       </header>
 
-      <!-- Empty State (04 Keranjang kosong) -->
+      <!-- Tampilan Keranjang Kosong (Empty State) -->
       <section class="cart-empty" id="cart-empty" aria-label="Keranjang kosong">
         <h2 class="cart-empty-title">Keranjangmu masih kosong</h2>
         <p class="cart-empty-sub">Jelajahi katalog dan tambahkan produk favoritmu.</p>
         <a href="katalog.html" class="cart-empty-cta">Lihat katalog</a>
       </section>
 
-      <!-- Filled State (05 Keranjang) -->
+      <!-- Tampilan Keranjang Berisi Produk (Daftar Item & Ringkasan Harga) -->
       <section class="cart-layout" id="cart-filled" aria-label="Daftar item keranjang" hidden>
         <div class="cart-list" id="cart-items-list"></div>
 
@@ -111,11 +116,11 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Global -->
   <footer class="site-footer" id="tentang-kami">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
           <span class="brand-mark brand-mark--lg" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -146,7 +151,7 @@
       <div class="footer-col">
         <h4 class="footer-heading">BELANJA</h4>
         <ul class="footer-list">
-          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="katalog.html#kaos">Kaos</a></li>
           <li><a href="katalog.html#kemeja">Kemeja</a></li>
@@ -185,6 +190,7 @@
     </div>
   </footer>
 
+  <!-- Skrip JavaScript: store keranjang global & render keranjang belanja -->
   <script src="../js/cart-store.js" defer></script>
   <script src="../js/keranjang.js" defer></script>
 </body>

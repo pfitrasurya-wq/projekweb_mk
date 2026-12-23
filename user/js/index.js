@@ -1,7 +1,14 @@
+/* ==========================================================================
+   FRAYO — Interaktivitas Halaman Beranda (user/js/index.js)
+   Mengatur dua fitur interaktif utama pada halaman Beranda:
+   1. Carousel Lookbook "Try the Look" (efek coverflow & tambah paket ke keranjang)
+   2. Hero "The Garment Rail" (rak 13 pakaian geser, ayun hanger, dan flip 3D)
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
+  // Data 3 paket padu padan pakaian pada section Try the Look
   const looks = [
     {
       label: 'LOOK 01 — OFF DUTY',
@@ -32,6 +39,7 @@
     }
   ];
 
+  // Referensi elemen DOM untuk section carousel Lookbook
   const section = document.getElementById('lookbook');
   if (!section) return;
 
@@ -54,6 +62,7 @@
 
   let activeIndex = 0;
 
+  // Merender slide look aktif, efek posisi coverflow, daftar 3 item, dan total harga paket
   function renderLook(index) {
     const totalSlides = looks.length;
     activeIndex = (index + totalSlides) % totalSlides;
@@ -61,7 +70,7 @@
     const nextIndex = (activeIndex + 1) % totalSlides;
     const look = looks[activeIndex];
 
-    // Smooth coverflow position classes
+    // Atur kelas posisi coverflow (aktif, sebelumnya, berikutnya)
     slides.forEach(function (slide, i) {
       slide.classList.toggle('is-active', i === activeIndex);
       slide.classList.toggle('is-prev', i === prevIndex);
@@ -70,6 +79,7 @@
     });
 
     if (labelEl) labelEl.textContent = look.label;
+    // Perbarui teks label, counter, dan status aktif indikator titik (dots)
     if (counterEl) counterEl.textContent = look.counter;
 
     dots.forEach(function (dot, i) {
@@ -86,7 +96,7 @@
         total += product.priceNumber;
         return (
           '<li class="look-item">' +
-            '<a href="detail-produk.html?id=' + product.slug + '" class="look-item-thumb">' +
+            '<a href="' + (store.PAGE_PREFIX || '') + 'detail-produk.html?id=' + product.slug + '" class="look-item-thumb">' +
               '<img src="' + product.image + '" alt="' + product.name + ' warna ' + product.color + '">' +
             '</a>' +
             '<div class="look-item-meta">' +
@@ -106,14 +116,14 @@
     if (summaryPriceEl) summaryPriceEl.textContent = store.formatRupiah(total);
   }
 
-  // Click side peek photo to slide directly to it
+  // Klik foto look di sisi kiri/kanan untuk langsung menggeser ke slide tersebut
   slides.forEach(function (slide, i) {
     slide.addEventListener('click', function () {
       if (i !== activeIndex) renderLook(i);
     });
   });
 
-  // Add individual item to cart
+  // Menambahkan satu produk pilihan dari daftar look ke keranjang
   if (listEl) {
     listEl.addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-add-slug]');
@@ -122,7 +132,7 @@
     });
   }
 
-  // Add all 3 items to cart
+  // Menambahkan seluruh 3 produk pada look yang sedang aktif sekaligus
   if (addAllBtn) {
     addAllBtn.addEventListener('click', function () {
       const look = looks[activeIndex];
@@ -133,6 +143,7 @@
     });
   }
 
+  // Navigasi Lookbook melalui tombol titik indikator (dots) dan panah kiri/kanan
   dots.forEach(function (dot, i) {
     dot.addEventListener('click', function () {
       renderLook(i);
@@ -151,7 +162,7 @@
     });
   }
 
-  // Keyboard arrow navigation when focused inside #lookbook
+  // Navigasi keyboard dengan tombol panah kiri/kanan saat fokus di area lookbook
   section.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') {
       renderLook(activeIndex - 1);
@@ -160,7 +171,7 @@
     }
   });
 
-  // Touch swipe support on carousel
+  // Dukungan gestur geser (swipe) pada layar sentuh di area carousel
   if (carouselEl) {
     let touchStartX = null;
     carouselEl.addEventListener('touchstart', function (e) {
@@ -176,10 +187,11 @@
     }, { passive: true });
   }
 
+  // Render awal Lookbook pada slide pertama
   renderLook(0);
 
   // =========================================================================
-  // Interactive Hero — The Garment Rail
+  // Hero Interaktif — The Garment Rail (Rak 13 Pakaian)
   // =========================================================================
   (function initGarmentRail() {
     const stage = document.getElementById('hero-rail-stage');
@@ -200,6 +212,7 @@
     let leaveTimer = null;
     let swayTimer = null;
 
+    // Menghitung jarak antar-hanger (step) dan ruang buka (spread) sesuai lebar layar
     function getMetrics() {
       const stageW = stage.clientWidth || 1200;
       const step = Math.max(24, Math.min(54, (stageW - 140) / count));
@@ -207,6 +220,7 @@
       return { step: step, spread: spread };
     }
 
+    // Mengatur posisi geser horizontal (--x), ayunan hanger (--sway), z-index, dan caption
     function applyLayout(triggerSway) {
       const metrics = getMetrics();
 
@@ -251,6 +265,7 @@
       }
     }
 
+    // Mengaktifkan satu pakaian untuk dibuka sambil membatalkan timer penutupan
     function setActive(index) {
       if (leaveTimer) {
         clearTimeout(leaveTimer);
@@ -261,6 +276,7 @@
       applyLayout(true);
     }
 
+    // Event hover (mouse/pen), fokus keyboard, dan dua-ketuk (tap) untuk perangkat sentuh
     garments.forEach(function (el, i) {
       el.addEventListener('pointerenter', function (e) {
         if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
@@ -272,7 +288,7 @@
         setActive(i);
       });
 
-      // Touch devices: first tap opens garment, second tap navigates to detail page
+      // Perangkat sentuh: ketuk pertama membuka pakaian, ketuk kedua membuka halaman detail
       el.addEventListener('click', function (e) {
         const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
         if (isTouch && activeIndex !== i) {
@@ -282,6 +298,7 @@
       });
     });
 
+    // Tutup kembali pakaian dengan jeda singkat (debounce) saat kursor meninggalkan area rak
     stage.addEventListener('pointerleave', function (e) {
       if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
         if (leaveTimer) clearTimeout(leaveTimer);
@@ -301,6 +318,7 @@
       }, 20);
     });
 
+    // Hitung ulang tata letak rak ketika ukuran layar berubah
     window.addEventListener('resize', function () {
       applyLayout(false);
     });

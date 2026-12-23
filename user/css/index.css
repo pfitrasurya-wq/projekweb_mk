@@ -1,8 +1,10 @@
 /* ==========================================================================
-   FRAYO — Premium Streetwear Storefront
-   Slicing Stylesheet (user/css/dashboard.css)
+   FRAYO — Stylesheet Utama & Beranda (user/css/index.css)
+   Berisi variabel desain (:root), reset dasar, header, footer, toast global,
+   grid produk bersama, Hero "The Garment Rail", dan Carousel "Try the Look".
    ========================================================================== */
 
+/* Variabel warna, ukuran kontainer, dan sudut membulat yang dipakai lintas halaman */
 :root {
   --bg-page: #f5f5f3;
   --bg-card: #ececea;
@@ -21,6 +23,7 @@
   --radius-pill: 999px;
 }
 
+/* Reset dasar dan pengaturan tipografi halaman */
 *,
 *::before,
 *::after {
@@ -91,9 +94,7 @@ figure {
   padding-inline: clamp(20px, 5vw, 48px);
 }
 
-/* ==========================================================================
-   Header & Navigation
-   ========================================================================== */
+/* Header & Navigasi Global (sticky di seluruh halaman) */
 
 .site-header {
   position: sticky;
@@ -270,7 +271,7 @@ figure {
 }
 
 /* ==========================================================================
-   Hero — The Garment Rail
+   Hero — The Garment Rail (Rak 13 Pakaian Interaktif)
    ========================================================================== */
 
 .hero {
@@ -386,6 +387,7 @@ figure {
   animation: railSwing 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Animasi ayunan ringan pada hanger saat pakaian dibuka */
 @keyframes railSwing {
   0% { transform: rotateZ(0deg); }
   32% { transform: rotateZ(2deg); }
@@ -406,7 +408,7 @@ figure {
   filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.09));
 }
 
-/* Closed (hanging side-profile) */
+/* Posisi tertutup (tampilan profil samping menggantung di rak) */
 .rail-face--side {
   opacity: 1;
   transform: rotateY(0deg);
@@ -423,7 +425,7 @@ figure {
     opacity 0.08s linear 0.14s;
 }
 
-/* Open (flipped 3D front HD view) */
+/* Posisi terbuka (flip 3D menampilkan foto depan HD produk) */
 .rail-garment.is-open .rail-face--side {
   opacity: 0;
   transform: rotateY(90deg);
@@ -486,7 +488,7 @@ figure {
 }
 
 /* ==========================================================================
-   Shared Section Header & Product Grid
+   Header Bagian & Grid Kartu Produk Bersama
    ========================================================================== */
 
 .product-section {
@@ -661,7 +663,7 @@ figure {
 }
 
 /* ==========================================================================
-   Lookbook — Try the Look
+   Lookbook — Carousel "Try the Look"
    ========================================================================== */
 
 .lookbook-section {
@@ -841,7 +843,7 @@ figure {
   height: 12px;
 }
 
-/* Lookbook Sidebar */
+/* Panel samping Lookbook (daftar 3 item & ringkasan harga paket) */
 .lookbook-sidebar {
   display: flex;
   flex-direction: column;
@@ -983,7 +985,7 @@ figure {
 }
 
 /* ==========================================================================
-   Footer
+   Footer Global
    ========================================================================== */
 
 .site-footer {
@@ -1080,7 +1082,7 @@ figure {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet <= 1024px & Mobile <= 640px)
    ========================================================================== */
 
 @media (max-width: 1024px) {
@@ -1208,7 +1210,7 @@ figure {
 }
 
 /* ==========================================================================
-   Global Cart Toast Notification
+   Notifikasi Toast Keranjang Global
    ========================================================================== */
 
 .frayo-toast {

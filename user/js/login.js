@@ -1,4 +1,10 @@
+/* ==========================================================================
+   FRAYO — Halaman Login Multi-Peran (user/js/login.js)
+   Mengatur pergantian peran Pembeli dan Admin (sinkron dengan URL hash),
+   informasi kredensial demo, serta tombol pengisian akun demo otomatis.
+   ========================================================================== */
 (function () {
+  // Konfigurasi teks, kredensial demo, dan tautan perpindahan tiap peran akun
   const roles = {
     pembeli: {
       eyebrow: 'LOGIN PEMBELI',
@@ -36,12 +42,13 @@
     return;
   }
 
+  // Mengganti tampilan formulir dan kredensial demo sesuai peran aktif (pembeli/admin)
   function setRole(role) {
     if (!roles[role]) return;
     activeRole = role;
     const cfg = roles[role];
 
-    tabs.forEach(function (tab) {
+      tabs.forEach(function (tab) {
       const selected = tab.dataset.role === role;
       tab.classList.toggle('is-active', selected);
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
@@ -67,6 +74,7 @@
     }
   }
 
+  // Listener klik tab peran dan pembaruan hash URL
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       setRole(tab.dataset.role);
@@ -74,6 +82,7 @@
     });
   });
 
+  // Mengisi kolom email dan kata sandi secara otomatis menggunakan akun demo peran aktif
   demoBtn.addEventListener('click', function () {
     const cfg = roles[activeRole];
     emailInput.value = cfg.email;
@@ -81,6 +90,7 @@
     submitBtn.focus();
   });
 
+  // Menyelaraskan peran aktif saat halaman pertama dibuka atau hash URL berubah
   function syncFromHash() {
     if (window.location.hash === '#admin') {
       setRole('admin');

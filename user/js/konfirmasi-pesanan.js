@@ -1,9 +1,16 @@
+/* ==========================================================================
+   FRAYO — Halaman Konfirmasi Pesanan (user/js/konfirmasi-pesanan.js)
+   Menampilkan instruksi pembayaran sesuai metode pilihan pembeli, batas waktu
+   bayar (+24 jam), tombol salin nomor tujuan, dan tombol konfirmasi pembayaran
+   yang memperbarui status pesanan ke "Menunggu verifikasi".
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
   const ORDERS_KEY = 'frayo_orders_v1';
 
+  // Informasi rekening / ID tujuan pembayaran untuk setiap metode
   const PAYMENT_INFO = {
     bca: {
       method: 'Transfer BCA',
@@ -31,6 +38,7 @@
     }
   };
 
+  // Referensi elemen DOM untuk status pesanan, detail pembayaran, dan tombol aksi
   const badgeEl = document.getElementById('confirm-badge');
   const eyebrowEl = document.getElementById('confirm-eyebrow');
   const titleEl = document.getElementById('confirm-title');
@@ -44,6 +52,7 @@
   const paidBtn = document.getElementById('confirm-paid-btn');
   const historyBtn = document.getElementById('order-history-btn');
 
+  // Helper membaca dan menyimpan daftar pesanan pada localStorage
   function getOrders() {
     try {
       const raw = localStorage.getItem(ORDERS_KEY);
@@ -62,6 +71,7 @@
     }
   }
 
+  // Memformat tenggat waktu pembayaran (24 jam setelah pesanan dibuat)
   function formatDeadline(isoString) {
     const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const months = [
@@ -75,6 +85,7 @@
     return 'Bayar sebelum ' + days[due.getDay()] + ', ' + due.getDate() + ' ' + months[due.getMonth()] + ' pukul ' + hh + '.' + mm;
   }
 
+  // Memperbarui tampilan halaman saat pembayaran sudah dikonfirmasi
   function setConfirmedUI() {
     if (badgeEl) badgeEl.classList.add('is-confirmed');
     if (titleEl) titleEl.textContent = 'Pembayaran dikonfirmasi. Menunggu verifikasi.';
@@ -84,6 +95,7 @@
     }
   }
 
+  // Mencari pesanan aktif dari parameter URL ?order=, atau fallback ke pesanan terbaru
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('order');
   const orders = getOrders();
@@ -98,6 +110,7 @@
 
   let copyValue = '1234567890';
 
+  // Mengisi rincian kode pesanan, tenggat waktu, rekening tujuan, dan total tagihan
   if (activeOrder) {
     const payInfo = PAYMENT_INFO[activeOrder.paymentValue] || PAYMENT_INFO.bca;
     const formattedTotal = store.formatRupiah(activeOrder.total);
@@ -121,7 +134,7 @@
     historyBtn.href = 'status-pesanan.html';
   }
 
-  // Copy account number button
+  // Tombol salin nomor rekening/NMID menggunakan Clipboard API dengan fallback execCommand
   let copyTimer = null;
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
@@ -156,12 +169,12 @@
     });
   }
 
-  // Mark payment confirmed -> redirect to interactive Status Pesanan
+  // Tombol "Saya sudah bayar": perbarui status ke "Menunggu verifikasi" lalu buka halaman status pesanan
   if (paidBtn) {
     paidBtn.addEventListener('click', function () {
       if (paidBtn.disabled) return;
       const nowIso = new Date().toISOString();
-      if (activeOrder) {
+          if (activeOrder) {
         const list = getOrders();
         const found = list.find(function (o) { return o && o.id === activeOrder.id; });
         if (found) {

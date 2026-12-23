@@ -1,7 +1,14 @@
+/* ==========================================================================
+   FRAYO — Halaman Detail Produk (user/js/detail-produk.js)
+   Mengisi halaman detail secara dinamis untuk seluruh 15 produk berdasarkan
+   parameter URL ?id=<slug>, serta mengatur galeri thumbnail, pilihan ukuran,
+   stepper jumlah, aksi keranjang/beli langsung, dan tab informasi produk.
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
+  // Menentukan produk aktif dari parameter URL ?id=; gunakan default jika tidak valid
   const DEFAULT_SLUG = 'loopback-hoodie-heather';
   const params = new URLSearchParams(window.location.search);
   const requestedSlug = params.get('id');
@@ -11,6 +18,7 @@
   const mainImg = document.getElementById('gallery-main-img');
   const thumbsWrap = document.getElementById('gallery-thumbs');
 
+  // Mengisi judul halaman, breadcrumb, harga, deskripsi, bahan, perawatan, dan galeri dinamis
   if (product) {
     const heroImage = product.detailImage || product.image;
     document.title = product.name + ' — FRAYO | Premium Streetwear';
@@ -64,7 +72,7 @@
     }
   }
 
-  // Thumbnail switcher
+  // Pengganti foto utama saat pengguna mengklik thumbnail galeri
   if (thumbsWrap && mainImg) {
     thumbsWrap.addEventListener('click', function (e) {
       const btn = e.target.closest('.thumb-btn');
@@ -78,7 +86,7 @@
     });
   }
 
-  // Size selection
+  // Pemilih ukuran (S/M/L/XL) yang sekaligus mengaktifkan tombol Tambah ke keranjang & Beli sekarang
   let selectedSize = null;
   const sizeButtons = document.querySelectorAll('.size-choice');
   const cartBtn = document.getElementById('btn-cart');
@@ -102,7 +110,7 @@
     });
   });
 
-  // Quantity stepper
+  // Stepper pengaturan jumlah pembelian (rentang 1–99)
   let qty = 1;
   const qtyMinus = document.getElementById('qty-minus');
   const qtyPlus = document.getElementById('qty-plus');
@@ -130,7 +138,7 @@
     });
   }
 
-  // Add to cart -> persist in localStorage + toast feedback
+  // Aksi Tambah ke keranjang: simpan ke localStorage dan tampilkan toast notifikasi
   let resetTimer = null;
   if (cartBtn) {
     cartBtn.addEventListener('click', function () {
@@ -144,7 +152,7 @@
     });
   }
 
-  // Buy now -> persist in localStorage + go straight to keranjang.html
+  // Aksi Beli sekarang: tambahkan item tanpa toast lalu langsung arahkan ke halaman keranjang
   if (buyBtn) {
     buyBtn.addEventListener('click', function () {
       if (!selectedSize || buyBtn.disabled) return;
@@ -153,7 +161,7 @@
     });
   }
 
-  // Tabs & Panduan ukuran trigger
+  // Pengatur tab informasi (Bahan & perawatan / Panduan ukuran) dan pintasan scroll ke panduan ukuran
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabPanels = document.querySelectorAll('.tab-panel');
   const sizeGuideBtn = document.getElementById('open-size-guide');

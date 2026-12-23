@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Authentication Pages (Login & Daftar Akun)
-   (user/css/login.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Autentikasi (user/css/login.css)
+   Digunakan bersama oleh halaman Login dan Daftar Akun (layout 2 kolom:
+   formulir di sisi kiri dan panel visual gelap di sisi kanan).
    ========================================================================== */
 
 .site-header--bordered {
@@ -19,7 +20,7 @@
   align-items: stretch;
 }
 
-/* Left Column: Form */
+/* Kolom kiri: area formulir login/daftar */
 .auth-form-col {
   display: flex;
   flex-direction: column;
@@ -44,7 +45,7 @@
   color: var(--text-primary);
 }
 
-/* Role Switch Pill */
+/* Tab peralihan peran (Pembeli / Admin) */
 .role-switch {
   display: inline-flex;
   align-items: center;
@@ -75,7 +76,7 @@
   font-weight: 500;
 }
 
-/* Form Elements */
+/* Gaya label dan kolom input formulir */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -132,7 +133,7 @@
   box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
 }
 
-/* Primary Submit Button */
+/* Tombol utama kirim formulir */
 .auth-submit {
   width: 100%;
   height: 46px;
@@ -160,7 +161,7 @@
   outline-offset: 2px;
 }
 
-/* Demo Credential Box */
+/* Kotak informasi akun demo beserta tombol isi otomatis */
 .demo-box {
   width: 100%;
   margin-top: 16px;
@@ -185,7 +186,7 @@
   font-weight: 500;
 }
 
-/* Helper Links */
+/* Tautan bantuan di bawah formulir */
 .auth-links {
   display: flex;
   flex-direction: column;
@@ -207,7 +208,7 @@
   opacity: 0.7;
 }
 
-/* Right Column: Dark Visual Panel */
+/* Kolom kanan: panel visual bertema gelap */
 .auth-visual {
   display: flex;
 }
@@ -221,7 +222,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 960px) {

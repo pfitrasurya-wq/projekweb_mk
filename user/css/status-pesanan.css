@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Status Pesanan (Interactive 5-Step Tracker)
-   (user/css/status-pesanan.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Status Pesanan (user/css/status-pesanan.css)
+   Menggunakan variabel desain dari index.css untuk stepper pelacakan 5 tahap,
+   rincian item, tombol aksi kontekstual, ringkasan pembayaran, dan riwayat waktu.
    ========================================================================== */
 
 .site-header--bordered {
@@ -43,7 +44,7 @@
   color: var(--text-primary);
 }
 
-/* Header & Status Pill */
+/* Header halaman & badge pil status pesanan */
 .status-header {
   display: flex;
   align-items: flex-end;
@@ -97,7 +98,7 @@
   color: #2d6a4f;
 }
 
-/* 5-Step Progress Stepper Card */
+/* Kartu stepper pelacakan progres 5 tahap */
 .stepper-card {
   background-color: var(--bg-white);
   border: 1px solid #eaeae8;
@@ -213,7 +214,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 2-Column Detail Layout */
+/* Tata letak detail 2 kolom: produk & sidebar ringkasan */
 .status-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
@@ -246,7 +247,7 @@
   margin-bottom: 18px;
 }
 
-/* Product Items */
+/* Daftar item produk yang dibeli */
 .order-item-list {
   display: flex;
   flex-direction: column;
@@ -299,7 +300,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Contextual Interactive Actions */
+/* Tombol aksi kontekstual sesuai tahap pesanan */
 .status-actions-bar {
   display: flex;
   flex-wrap: wrap;
@@ -346,7 +347,7 @@
   text-align: center;
 }
 
-/* Sidebar Cards */
+/* Kartu sidebar (ringkasan bayar, alamat, dan riwayat status) */
 .payment-rows {
   display: flex;
   flex-direction: column;
@@ -416,7 +417,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 960px) {

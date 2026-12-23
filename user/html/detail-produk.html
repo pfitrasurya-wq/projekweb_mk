@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!-- ========================================================================
+     FRAYO — Halaman Detail Produk (user/html/detail-produk.html)
+     Satu halaman dinamis untuk seluruh 15 produk melalui parameter ?id=<slug>.
+     Memuat galeri foto, pilih ukuran, stepper jumlah, tab bahan & ukuran, ulasan.
+     ======================================================================== -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -7,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/index.css">
   <link rel="stylesheet" href="../css/detail-produk.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header class="site-header site-header--bordered">
     <div class="header-inner">
-      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+      <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -25,7 +30,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="../../index.html" class="nav-link">Beranda</a>
         <a href="katalog.html" class="nav-link">Katalog</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
@@ -60,9 +65,9 @@
 
   <main class="detail-page">
     <div class="container">
-      <!-- Breadcrumb -->
+      <!-- Navigasi Breadcrumb Dinamis -->
       <nav class="detail-breadcrumb" aria-label="Breadcrumb">
-        <a href="dashboard.html">BERANDA</a>
+        <a href="../../index.html">BERANDA</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <a href="katalog.html">KATALOG</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
@@ -71,9 +76,9 @@
         <span class="breadcrumb-current" id="breadcrumb-product" aria-current="page">LOOPBACK HOODIE</span>
       </nav>
 
-      <!-- Upper Product Showcase -->
+      <!-- Area Utama Produk (Galeri & Ringkasan Pembelian) -->
       <section class="detail-layout" aria-labelledby="detail-title">
-        <!-- Left Gallery -->
+        <!-- Kolom Kiri: Galeri Foto Utama & Thumbnail -->
         <div class="product-gallery">
           <div class="gallery-main">
             <img
@@ -105,7 +110,7 @@
           </div>
         </div>
 
-        <!-- Right Product Summary -->
+        <!-- Kolom Kanan: Informasi Harga, Ukuran, Tombol Beli & Tab -->
         <div class="product-summary">
           <div class="summary-top">
             <p class="summary-category" id="detail-category-color">HOODIE / SWEATER &middot; HEATHER</p>
@@ -116,7 +121,7 @@
           <p class="detail-price" id="detail-price">Rp 319.000</p>
           <p class="detail-desc" id="detail-desc">Hoodie loopback abu-abu heather yang adem.</p>
 
-          <!-- Size Picker -->
+          <!-- Pemilih Ukuran (S, M, L, XL) -->
           <div class="size-block">
             <div class="size-header">
               <span class="size-label">PILIH UKURAN</span>
@@ -130,7 +135,7 @@
             </div>
           </div>
 
-          <!-- Qty & Action Buttons -->
+          <!-- Pengaturan Jumlah (Stepper) & Tombol Tambah Keranjang / Beli Sekarang -->
           <div class="purchase-controls">
             <div class="purchase-row">
               <div class="qty-stepper" aria-label="Jumlah pembelian">
@@ -143,7 +148,7 @@
             <button type="button" class="btn-action btn-action--secondary" id="btn-buy" disabled>Beli sekarang</button>
           </div>
 
-          <!-- Tabs: Bahan & perawatan / Panduan ukuran -->
+          <!-- Tab Informasi: Bahan & Perawatan / Panduan Ukuran -->
           <div class="detail-tabs" id="detail-tabs">
             <div class="tab-nav" role="tablist" aria-label="Informasi produk">
               <button
@@ -214,11 +219,11 @@
       </section>
     </div>
 
-    <!-- Reviews Section -->
+    <!-- Bagian Ulasan Pembeli -->
     <section class="reviews-section" aria-labelledby="reviews-heading">
       <div class="container">
         <div class="reviews-layout">
-          <!-- Left: Rating Summary -->
+          <!-- Kolom Kiri: Ringkasan Nilai Rating -->
           <div class="rating-overview">
             <p class="section-eyebrow" id="reviews-heading">ULASAN &amp; RATING</p>
             <p class="rating-score">4.5</p>
@@ -268,7 +273,7 @@
             </div>
           </div>
 
-          <!-- Right: Review Items -->
+          <!-- Kolom Kanan: Daftar Komentar Ulasan -->
           <div class="review-list">
             <article class="review-item">
               <div class="review-head">
@@ -318,7 +323,7 @@
       </div>
     </section>
 
-    <!-- Related Products -->
+    <!-- Bagian Rekomendasi Produk Terkait -->
     <section class="related-section" aria-labelledby="related-heading">
       <div class="container">
         <h2 class="related-heading" id="related-heading">Mungkin kamu suka</h2>
@@ -390,11 +395,11 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Global -->
   <footer class="site-footer" id="tentang-kami">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
           <span class="brand-mark brand-mark--lg" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -425,7 +430,7 @@
       <div class="footer-col">
         <h4 class="footer-heading">BELANJA</h4>
         <ul class="footer-list">
-          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="katalog.html#kaos">Kaos</a></li>
           <li><a href="katalog.html#kemeja">Kemeja</a></li>
@@ -463,6 +468,7 @@
       </div>
     </div>
   </footer>
+  <!-- Skrip JavaScript: store keranjang global & logika halaman detail produk -->
   <script src="../js/cart-store.js" defer></script>
 
   <script src="../js/detail-produk.js" defer></script>

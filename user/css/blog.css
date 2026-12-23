@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Blog / Jurnal Studio
-   (user/css/blog.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Halaman Blog (user/css/blog.css)
+   Menggunakan variabel desain dari index.css untuk tab filter kategori,
+   kartu artikel unggulan (featured), dan grid daftar artikel jurnal studio.
    ========================================================================== */
 
 .site-header--bordered {
@@ -22,7 +23,7 @@
   margin-top: 8px;
 }
 
-/* Filter Tabs */
+/* Tab filter kategori artikel blog */
 .blog-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -60,7 +61,7 @@
   font-weight: 500;
 }
 
-/* Shared Article Meta & Links */
+/* Metadata kategori/tanggal/durasi baca & tautan baca artikel */
 .article-meta {
   display: flex;
   flex-wrap: wrap;
@@ -109,7 +110,7 @@
   opacity: 0.78;
 }
 
-/* Featured Article */
+/* Kartu artikel unggulan (featured) */
 .blog-featured {
   display: grid;
   grid-template-columns: 1.22fr 1fr;
@@ -153,7 +154,7 @@
   margin: 10px 0 14px;
 }
 
-/* Article Grid */
+/* Grid kartu daftar artikel blog */
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -205,7 +206,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 960px) {
