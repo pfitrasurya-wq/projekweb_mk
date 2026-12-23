@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Pesanan — FRAYO | Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/status-pesanan.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header site-header--bordered">
+    <div class="header-inner">
+      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FRAYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" role="search" action="katalog.html" method="get">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
+        </form>
+
+        <a href="login.html" class="icon-btn" aria-label="Akun saya">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.75" r="3.25" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 16.5C4.55 13.65 6.95 11.75 10 11.75C13.05 11.75 15.45 13.65 16 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang belanja">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.75 7.25H15.25L16.15 16.25H3.85L4.75 7.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="status-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="status-breadcrumb" aria-label="Breadcrumb">
+        <a href="status-pesanan.html">RIWAYAT PESANAN</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-order" aria-current="page">FRY-VUCE</span>
+      </nav>
+
+      <!-- Header -->
+      <header class="status-header">
+        <div>
+          <p class="section-eyebrow" id="order-date-eyebrow">DIPESAN 15 DES, 16.52</p>
+          <h1 class="status-title" id="order-title">Pesanan FRY-VUCE</h1>
+        </div>
+        <span class="status-pill status-pill--verify" id="order-status-pill">Menunggu verifikasi</span>
+      </header>
+
+      <!-- 5-Step Progress Tracker -->
+      <section class="stepper-card" aria-label="Tahapan status pesanan">
+        <ol class="stepper-list" id="stepper-list"></ol>
+        <p class="stepper-hint">Klik tahap di atas atau tombol di bawah untuk simulasi perubahan status pesanan.</p>
+      </section>
+
+      <!-- 2-Column Detail Layout -->
+      <div class="status-layout">
+        <!-- Left Column: Items & Actions -->
+        <div class="status-main-col">
+          <section class="detail-card" aria-labelledby="items-heading">
+            <h2 class="card-heading" id="items-heading">Rincian produk</h2>
+            <div class="order-item-list" id="order-items-list"></div>
+          </section>
+
+          <div class="status-actions-bar" id="status-actions-bar"></div>
+        </div>
+
+        <!-- Right Column: Payment, Address, Status Log -->
+        <aside class="status-sidebar" aria-label="Informasi pesanan">
+          <section class="detail-card" aria-labelledby="pay-heading">
+            <h2 class="card-heading" id="pay-heading">Pembayaran</h2>
+            <div class="payment-rows">
+              <div class="payment-row">
+                <span>Subtotal</span>
+                <strong id="order-subtotal">Rp 179.000</strong>
+              </div>
+              <div class="payment-row">
+                <span id="order-shipping-label">Reguler (3&ndash;5 hari)</span>
+                <strong id="order-shipping-cost">Rp 15.000</strong>
+              </div>
+              <div class="payment-row payment-row--total">
+                <span>Total</span>
+                <strong id="order-total">Rp 194.000</strong>
+              </div>
+              <div class="payment-row">
+                <span>Metode</span>
+                <strong id="order-payment-method">Transfer BCA</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="detail-card" aria-labelledby="addr-heading">
+            <h2 class="card-heading" id="addr-heading">Alamat pengiriman</h2>
+            <p class="address-lines" id="order-address"></p>
+          </section>
+
+          <section class="detail-card" aria-labelledby="log-heading">
+            <h2 class="card-heading" id="log-heading">Jejak status</h2>
+            <ul class="history-list" id="order-history-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FRAYO</span>
+        </a>
+        <p class="footer-tagline">
+          Pakaian harian dengan bahan tebal dan potongan rapi. Diproduksi dalam jumlah kecil di Yogyakarta.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="WhatsApp / Kontak FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.25 5.25H13.75V11.25H8.25L5.25 13.75V11.25H4.25V5.25Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3.25" y="3.25" width="11.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="12.4" cy="5.6" r="0.7" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">BELANJA</h4>
+        <ul class="footer-list">
+          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="katalog.html#kaos">Kaos</a></li>
+          <li><a href="katalog.html#kemeja">Kemeja</a></li>
+          <li><a href="katalog.html#polo">Polo</a></li>
+          <li><a href="katalog.html#hoodie">Hoodie / Sweater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">AKUN</h4>
+        <ul class="footer-list">
+          <li><a href="login.html">Masuk</a></li>
+          <li><a href="daftar.html">Daftar akun</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+          <li><a href="status-pesanan.html">Riwayat pesanan</a></li>
+          <li><a href="login.html">Akun saya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">TOKO</h4>
+        <ul class="footer-list">
+          <li><a href="tentang-kami.html">Tentang kami</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="login.html#admin">Panel admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>FRAYO STUDIO &mdash; PREMIUM STREETWEAR</p>
+        <p>&copy; 2026 &middot; JL. KALIURANG KM 5, SLEMAN, YOGYAKARTA</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart-store.js" defer></script>
+  <script src="../js/status-pesanan.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang — FRAYO | Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/keranjang.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header site-header--bordered">
+    <div class="header-inner">
+      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FRAYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" role="search" action="katalog.html" method="get">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
+        </form>
+
+        <a href="login.html" class="icon-btn" aria-label="Akun saya">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.75" r="3.25" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 16.5C4.55 13.65 6.95 11.75 10 11.75C13.05 11.75 15.45 13.65 16 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang belanja">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.75 7.25H15.25L16.15 16.25H3.85L4.75 7.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="cart-breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">BERANDA</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">KERANJANG</span>
+      </nav>
+
+      <!-- Page Title -->
+      <header class="cart-header">
+        <p class="section-eyebrow" id="cart-count-eyebrow">0 PRODUK</p>
+        <h1 class="cart-title">Keranjang</h1>
+      </header>
+
+      <!-- Empty State (04 Keranjang kosong) -->
+      <section class="cart-empty" id="cart-empty" aria-label="Keranjang kosong">
+        <h2 class="cart-empty-title">Keranjangmu masih kosong</h2>
+        <p class="cart-empty-sub">Jelajahi katalog dan tambahkan produk favoritmu.</p>
+        <a href="katalog.html" class="cart-empty-cta">Lihat katalog</a>
+      </section>
+
+      <!-- Filled State (05 Keranjang) -->
+      <section class="cart-layout" id="cart-filled" aria-label="Daftar item keranjang" hidden>
+        <div class="cart-list" id="cart-items-list"></div>
+
+        <aside class="cart-summary-card" aria-label="Ringkasan belanja">
+          <h2 class="summary-heading">Ringkasan</h2>
+
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="summary-subtotal">Rp 0</strong>
+            </div>
+            <div class="summary-line">
+              <span>Ongkos kirim</span>
+              <strong>Dihitung saat checkout</strong>
+            </div>
+          </div>
+
+          <div class="summary-total-row">
+            <span class="summary-total-label">Estimasi total</span>
+            <span class="summary-total-value" id="summary-total">Rp 0</span>
+          </div>
+          <p class="summary-note">Estimasi memakai ongkir reguler Rp 15.000.</p>
+
+          <button type="button" class="summary-checkout-btn" id="checkout-btn">Lanjut ke checkout</button>
+          <a href="katalog.html" class="summary-continue">Lanjut belanja</a>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FRAYO</span>
+        </a>
+        <p class="footer-tagline">
+          Pakaian harian dengan bahan tebal dan potongan rapi. Diproduksi dalam jumlah kecil di Yogyakarta.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="WhatsApp / Kontak FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.25 5.25H13.75V11.25H8.25L5.25 13.75V11.25H4.25V5.25Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3.25" y="3.25" width="11.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="12.4" cy="5.6" r="0.7" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">BELANJA</h4>
+        <ul class="footer-list">
+          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="katalog.html#kaos">Kaos</a></li>
+          <li><a href="katalog.html#kemeja">Kemeja</a></li>
+          <li><a href="katalog.html#polo">Polo</a></li>
+          <li><a href="katalog.html#hoodie">Hoodie / Sweater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">AKUN</h4>
+        <ul class="footer-list">
+          <li><a href="login.html">Masuk</a></li>
+          <li><a href="daftar.html">Daftar akun</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+          <li><a href="status-pesanan.html">Riwayat pesanan</a></li>
+          <li><a href="login.html">Akun saya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">TOKO</h4>
+        <ul class="footer-list">
+          <li><a href="tentang-kami.html">Tentang kami</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="login.html#admin">Panel admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>FRAYO STUDIO &mdash; PREMIUM STREETWEAR</p>
+        <p>&copy; 2026 &middot; JL. KALIURANG KM 5, SLEMAN, YOGYAKARTA</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart-store.js" defer></script>
+  <script src="../js/keranjang.js" defer></script>
+</body>
+</html>

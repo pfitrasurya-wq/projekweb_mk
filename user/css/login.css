@@ -1,0 +1,270 @@
+/* ==========================================================================
+   FRAYO — Authentication Pages (Login & Daftar Akun)
+   (user/css/login.css — extends dashboard.css design tokens)
+   ========================================================================== */
+
+.site-header--bordered {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.auth-page {
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: clamp(56px, 7vw, 88px);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: stretch;
+}
+
+/* Left Column: Form */
+.auth-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 12px;
+}
+
+.auth-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.auth-title {
+  font-size: clamp(30px, 3.6vw, 38px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+/* Role Switch Pill */
+.role-switch {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px;
+  margin: 26px 0 30px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-control);
+}
+
+.role-tab {
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.role-tab:hover {
+  color: var(--text-primary);
+}
+
+.role-tab.is-active {
+  background-color: var(--accent-black);
+  color: var(--bg-white);
+  font-weight: 500;
+}
+
+/* Form Elements */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-form--register {
+  margin-top: 28px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-control);
+  background-color: var(--bg-white);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #a8a8a6;
+}
+
+.form-input:hover {
+  border-color: #c8c8c6;
+}
+
+.form-input:focus {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
+}
+
+/* Primary Submit Button */
+.auth-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-black);
+  color: var(--bg-white);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.auth-submit:hover {
+  opacity: 0.88;
+}
+
+.auth-submit:active {
+  transform: translateY(1px);
+}
+
+.auth-submit:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Demo Credential Box */
+.demo-box {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e4;
+  background-color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.demo-box:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-white);
+}
+
+.demo-box strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Helper Links */
+.auth-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.auth-links a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.auth-links a:hover {
+  opacity: 0.7;
+}
+
+/* Right Column: Dark Visual Panel */
+.auth-visual {
+  display: flex;
+}
+
+.auth-dark-card {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  border-radius: 28px;
+  background-color: #111111;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .auth-form-col {
+    max-width: 460px;
+    width: 100%;
+    margin-inline: auto;
+    padding-block: 0;
+  }
+
+  .auth-visual {
+    max-width: 460px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .auth-dark-card {
+    min-height: 220px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    padding-top: 32px;
+    padding-bottom: 52px;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .role-switch {
+    margin: 22px 0 24px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

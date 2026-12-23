@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — FRAYO | Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header site-header--bordered">
+    <div class="header-inner">
+      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FRAYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" role="search" action="katalog.html" method="get">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
+        </form>
+
+        <a href="login.html" class="icon-btn" aria-label="Akun saya">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.75" r="3.25" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 16.5C4.55 13.65 6.95 11.75 10 11.75C13.05 11.75 15.45 13.65 16 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang belanja">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.75 7.25H15.25L16.15 16.25H3.85L4.75 7.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="checkout-breadcrumb" aria-label="Breadcrumb">
+        <a href="keranjang.html">KERANJANG</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">CHECKOUT</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="checkout-header">
+        <p class="section-eyebrow" id="checkout-step-eyebrow">LANGKAH 1 DARI 2</p>
+        <h1 class="checkout-title" id="checkout-title">Checkout</h1>
+      </header>
+
+      <!-- Checkout 2-Column Layout -->
+      <div class="checkout-layout" id="checkout-layout">
+        <form id="checkout-form" class="checkout-steps" novalidate>
+          <!-- Step 1: Kontak & alamat -->
+          <section class="step-section" aria-labelledby="step-1-title">
+            <h2 class="step-heading" id="step-1-title">
+              <span class="step-badge" aria-hidden="true">1</span>
+              <span>Kontak &amp; alamat</span>
+            </h2>
+
+            <div class="checkout-form-grid">
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="co-nama">NAMA PENERIMA</label>
+                  <input
+                    class="form-input"
+                    id="co-nama"
+                    name="nama"
+                    type="text"
+                    value="Rani Pratiwi"
+                    placeholder="Nama lengkap penerima"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="co-wa">NO. WHATSAPP</label>
+                  <input
+                    class="form-input"
+                    id="co-wa"
+                    name="whatsapp"
+                    type="tel"
+                    value="081298765432"
+                    placeholder="08xxxxxxxxxx"
+                    autocomplete="tel"
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="co-alamat">ALAMAT LENGKAP</label>
+                <input
+                  class="form-input"
+                  id="co-alamat"
+                  name="alamat"
+                  type="text"
+                  value="Jl. Gejayan No. 12"
+                  placeholder="Nama jalan, nomor rumah, RT/RW"
+                  autocomplete="street-address"
+                  required
+                >
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="co-kota">KOTA / KABUPATEN</label>
+                  <input
+                    class="form-input"
+                    id="co-kota"
+                    name="kota"
+                    type="text"
+                    value="Yogyakarta"
+                    placeholder="Kota atau kabupaten"
+                    autocomplete="address-level2"
+                    required
+                  >
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="co-kodepos">KODE POS</label>
+                  <input
+                    class="form-input"
+                    id="co-kodepos"
+                    name="kodepos"
+                    type="text"
+                    value="55281"
+                    placeholder="5 digit kode pos"
+                    autocomplete="postal-code"
+                    inputmode="numeric"
+                    required
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Metode pengiriman -->
+          <section class="step-section" aria-labelledby="step-2-title">
+            <h2 class="step-heading" id="step-2-title">
+              <span class="step-badge" aria-hidden="true">2</span>
+              <span>Metode pengiriman</span>
+            </h2>
+
+            <div class="option-stack" role="radiogroup" aria-label="Pilih metode pengiriman">
+              <label class="option-card is-selected">
+                <input
+                  class="option-input"
+                  type="radio"
+                  name="pengiriman"
+                  value="reguler"
+                  data-label="Reguler (3–5 hari)"
+                  data-cost="15000"
+                  checked
+                >
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-copy">
+                    <span class="option-title">Reguler (3&ndash;5 hari)</span>
+                    <span class="option-sub">JNE / SiCepat</span>
+                  </span>
+                </span>
+                <span class="option-price">Rp 15.000</span>
+              </label>
+
+              <label class="option-card">
+                <input
+                  class="option-input"
+                  type="radio"
+                  name="pengiriman"
+                  value="express"
+                  data-label="Express (1–2 hari)"
+                  data-cost="32000"
+                >
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-copy">
+                    <span class="option-title">Express (1&ndash;2 hari)</span>
+                    <span class="option-sub">JNE / SiCepat</span>
+                  </span>
+                </span>
+                <span class="option-price">Rp 32.000</span>
+              </label>
+
+              <label class="option-card">
+                <input
+                  class="option-input"
+                  type="radio"
+                  name="pengiriman"
+                  value="pickup"
+                  data-label="Ambil di toko"
+                  data-cost="0"
+                >
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-copy">
+                    <span class="option-title">Ambil di toko</span>
+                    <span class="option-sub">Studio FRAYO, Sleman</span>
+                  </span>
+                </span>
+                <span class="option-price">Gratis</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3: Metode pembayaran -->
+          <section class="step-section" aria-labelledby="step-3-title">
+            <h2 class="step-heading" id="step-3-title">
+              <span class="step-badge" aria-hidden="true">3</span>
+              <span>Metode pembayaran</span>
+            </h2>
+
+            <div class="payment-grid" role="radiogroup" aria-label="Pilih metode pembayaran">
+              <label class="option-card is-selected">
+                <input class="option-input" type="radio" name="pembayaran" value="bca" data-label="Transfer BCA" checked>
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-title">Transfer BCA</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input class="option-input" type="radio" name="pembayaran" value="mandiri" data-label="Transfer Mandiri">
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-title">Transfer Mandiri</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input class="option-input" type="radio" name="pembayaran" value="qris" data-label="QRIS">
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-title">QRIS</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input class="option-input" type="radio" name="pembayaran" value="ewallet" data-label="GoPay / OVO / DANA">
+                <span class="option-main">
+                  <span class="option-radio" aria-hidden="true"></span>
+                  <span class="option-title">GoPay / OVO / DANA</span>
+                </span>
+              </label>
+            </div>
+          </section>
+        </form>
+
+        <!-- Right Sticky Summary -->
+        <aside class="checkout-summary-card" aria-label="Ringkasan pesanan">
+          <h2 class="summary-heading">Ringkasan</h2>
+
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="checkout-subtotal">Rp 0</strong>
+            </div>
+            <div class="summary-line">
+              <span>Ongkos kirim</span>
+              <strong id="checkout-shipping">Rp 15.000</strong>
+            </div>
+          </div>
+
+          <div class="summary-total-row">
+            <span class="summary-total-label">Total</span>
+            <span class="summary-total-value" id="checkout-total">Rp 15.000</span>
+          </div>
+
+          <div class="summary-items" id="checkout-items"></div>
+
+          <button type="submit" form="checkout-form" class="checkout-submit-btn" id="checkout-submit-btn">
+            Buat pesanan
+          </button>
+        </aside>
+      </div>
+
+      <!-- Order Confirmation (Langkah 2) -->
+      <section class="checkout-success" id="checkout-success" aria-label="Pesanan berhasil dibuat" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-title">Pesanan berhasil dibuat</h2>
+        <p class="success-sub">
+          Terima kasih sudah berbelanja di FRAYO. Instruksi pembayaran akan dikirim ke nomor WhatsApp kamu.
+        </p>
+        <p class="success-order-code" id="success-order-code">FRY-000000</p>
+
+        <div class="success-details">
+          <div class="success-row">
+            <span>Penerima</span>
+            <strong id="success-recipient">-</strong>
+          </div>
+          <div class="success-row">
+            <span>Alamat</span>
+            <strong id="success-address">-</strong>
+          </div>
+          <div class="success-row">
+            <span>Pengiriman</span>
+            <strong id="success-shipping">-</strong>
+          </div>
+          <div class="success-row">
+            <span>Pembayaran</span>
+            <strong id="success-payment">-</strong>
+          </div>
+          <div class="success-row">
+            <span>Total</span>
+            <strong id="success-total">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <a href="katalog.html" class="success-btn-primary">Lanjut belanja</a>
+          <a href="dashboard.html" class="success-btn-secondary">Kembali ke beranda</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FRAYO</span>
+        </a>
+        <p class="footer-tagline">
+          Pakaian harian dengan bahan tebal dan potongan rapi. Diproduksi dalam jumlah kecil di Yogyakarta.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="WhatsApp / Kontak FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.25 5.25H13.75V11.25H8.25L5.25 13.75V11.25H4.25V5.25Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3.25" y="3.25" width="11.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="12.4" cy="5.6" r="0.7" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">BELANJA</h4>
+        <ul class="footer-list">
+          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="katalog.html#kaos">Kaos</a></li>
+          <li><a href="katalog.html#kemeja">Kemeja</a></li>
+          <li><a href="katalog.html#polo">Polo</a></li>
+          <li><a href="katalog.html#hoodie">Hoodie / Sweater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">AKUN</h4>
+        <ul class="footer-list">
+          <li><a href="login.html">Masuk</a></li>
+          <li><a href="daftar.html">Daftar akun</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+          <li><a href="status-pesanan.html">Riwayat pesanan</a></li>
+          <li><a href="login.html">Akun saya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">TOKO</h4>
+        <ul class="footer-list">
+          <li><a href="tentang-kami.html">Tentang kami</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="login.html#admin">Panel admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>FRAYO STUDIO &mdash; PREMIUM STREETWEAR</p>
+        <p>&copy; 2026 &middot; JL. KALIURANG KM 5, SLEMAN, YOGYAKARTA</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart-store.js" defer></script>
+  <script src="../js/checkout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* ==========================================================================
+   FRAYO — Konfirmasi Pesanan & Instruksi Pembayaran
+   (user/css/konfirmasi-pesanan.css — extends dashboard.css design tokens)
+   ========================================================================== */
+
+.site-header--bordered {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.confirm-page {
+  padding-top: clamp(44px, 6vw, 68px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.confirm-wrap {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Hero Status Header */
+.confirm-hero {
+  text-align: center;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.confirm-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--accent-black);
+  color: var(--bg-white);
+  margin: 0 auto 18px;
+  transition: background-color 0.25s ease;
+}
+
+.confirm-badge.is-confirmed {
+  background-color: #4e6e58;
+}
+
+.confirm-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.confirm-eyebrow {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.confirm-title {
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.confirm-deadline {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Payment Instruction Card */
+.payment-card {
+  background-color: var(--bg-white);
+  border: 1px solid #eaeae8;
+  border-radius: 16px;
+  padding: clamp(24px, 3.5vw, 36px);
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3.5vw, 36px);
+  align-items: start;
+  margin-top: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.pay-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pay-method {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.pay-account-block {
+  margin-top: 18px;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pay-account {
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.copy-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-control);
+  background-color: var(--bg-white);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-pill:hover {
+  border-color: var(--text-primary);
+}
+
+.copy-pill.is-copied {
+  background-color: var(--accent-black);
+  border-color: var(--accent-black);
+  color: var(--bg-white);
+}
+
+.pay-holder {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.total-box {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background-color: var(--bg-page);
+}
+
+.total-amount {
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.payment-steps {
+  margin: 22px 0 0;
+  padding-left: 18px;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.payment-steps strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Action Buttons */
+.confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.btn-confirm-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-black);
+  color: var(--bg-white);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-confirm-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn-confirm-primary:disabled {
+  background-color: #4e6e58;
+  cursor: default;
+}
+
+.btn-confirm-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-control);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: border-color 0.2s ease;
+}
+
+.btn-confirm-secondary:hover {
+  border-color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .confirm-page {
+    padding-top: 32px;
+  }
+
+  .payment-grid,
+  .confirm-actions {
+    grid-template-columns: 1fr;
+  }
+}

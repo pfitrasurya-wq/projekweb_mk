@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAYO — Katalog Produk | Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/katalog.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FRAYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link is-active" aria-current="page">Katalog</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" role="search" action="katalog.html" method="get">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
+        </form>
+
+        <a href="login.html" class="icon-btn" aria-label="Akun saya">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.75" r="3.25" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 16.5C4.55 13.65 6.95 11.75 10 11.75C13.05 11.75 15.45 13.65 16 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang belanja">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.75 7.25H15.25L16.15 16.25H3.85L4.75 7.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">BERANDA</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">KATALOG</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="catalog-header">
+        <div class="catalog-heading">
+          <p class="section-eyebrow">FW26 &middot; SEMUA KOLEKSI</p>
+          <h1 class="catalog-title">Katalog produk</h1>
+        </div>
+
+        <div class="catalog-sort">
+          <span class="catalog-count">15 produk</span>
+          <div class="sort-select-wrap">
+            <select class="sort-select" name="urutkan" aria-label="Urutkan produk">
+              <option value="terbaru" selected>Terbaru</option>
+              <option value="harga-rendah">Harga: Rendah ke Tinggi</option>
+              <option value="harga-tinggi">Harga: Tinggi ke Rendah</option>
+              <option value="rating">Rating Tertinggi</option>
+            </select>
+            <svg class="sort-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs" role="tablist" aria-label="Kategori produk">
+        <a href="katalog.html" class="category-pill is-active" role="tab" aria-selected="true">Semua</a>
+        <a href="#kaos" class="category-pill" role="tab" aria-selected="false">Kaos</a>
+        <a href="#kemeja" class="category-pill" role="tab" aria-selected="false">Kemeja</a>
+        <a href="#polo" class="category-pill" role="tab" aria-selected="false">Polo</a>
+        <a href="#hoodie" class="category-pill" role="tab" aria-selected="false">Hoodie / Sweater</a>
+      </div>
+
+      <!-- 2-Column Catalog Body -->
+      <div class="catalog-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Filter produk">
+          <div class="filter-group">
+            <h2 class="filter-heading">UKURAN</h2>
+            <div class="size-grid">
+              <label class="size-option">
+                <input type="checkbox" name="ukuran" value="S" class="size-input">
+                <span class="size-pill">S</span>
+              </label>
+              <label class="size-option">
+                <input type="checkbox" name="ukuran" value="M" class="size-input">
+                <span class="size-pill">M</span>
+              </label>
+              <label class="size-option">
+                <input type="checkbox" name="ukuran" value="L" class="size-input">
+                <span class="size-pill">L</span>
+              </label>
+              <label class="size-option">
+                <input type="checkbox" name="ukuran" value="XL" class="size-input">
+                <span class="size-pill">XL</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h2 class="filter-heading">HARGA</h2>
+            <div class="radio-list">
+              <label class="radio-option">
+                <input type="radio" name="harga" value="semua" class="radio-input" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="filter-label">Semua harga</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="harga" value="lt-150" class="radio-input">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="filter-label">&lt; Rp 150.000</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="harga" value="150-250" class="radio-input">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="filter-label">Rp 150.000 &ndash; 250.000</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="harga" value="gt-250" class="radio-input">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="filter-label">&gt; Rp 250.000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group filter-group--availability">
+            <label class="checkbox-option">
+              <input type="checkbox" name="tersedia" value="1" class="checkbox-input">
+              <span class="checkbox-mark" aria-hidden="true"></span>
+              <span class="filter-label">Hanya yang tersedia</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Product Grid (15 items, 3 columns on desktop) -->
+        <section class="catalog-grid" aria-label="Daftar produk katalog">
+          <!-- Row 1 -->
+          <article class="product-card" id="polo">
+            <a href="detail-produk.html?id=pique-polo-navy" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/pique-polo-navy.jpg" alt="Pique Polo warna Navy" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">NAVY</span>
+                  <span class="product-price">Rp 179.000</span>
+                </div>
+                <h3 class="product-name">Pique Polo</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" id="hoodie">
+            <a href="detail-produk.html?id=loopback-hoodie-heather" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/loopback-hoodie-heather.jpg" alt="Loopback Hoodie warna Heather" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">HEATHER</span>
+                  <span class="product-price">Rp 319.000</span>
+                </div>
+                <h3 class="product-name">Loopback Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" id="kaos">
+            <a href="detail-produk.html?id=boxy-tee-krem" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/boxy-tee-krem.jpg" alt="Boxy Tee warna Krem" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">KREM</span>
+                  <span class="product-price">Rp 129.000</span>
+                </div>
+                <h3 class="product-name">Boxy Tee</h3>
+              </div>
+            </a>
+          </article>
+
+          <!-- Row 2 -->
+          <article class="product-card">
+            <a href="detail-produk.html?id=boxy-tee-forest" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/boxy-tee-forest.jpg" alt="Boxy Tee warna Forest" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">FOREST</span>
+                  <span class="product-price">Rp 129.000</span>
+                </div>
+                <h3 class="product-name">Boxy Tee</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-forest" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/heavyweight-hoodie-forest.jpg" alt="Heavyweight Hoodie warna Forest" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">FOREST</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=pique-polo-krem" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/pique-polo-krem.jpg" alt="Pique Polo warna Krem" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">KREM</span>
+                  <span class="product-price">Rp 179.000</span>
+                </div>
+                <h3 class="product-name">Pique Polo</h3>
+              </div>
+            </a>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-navy" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/heavyweight-hoodie-navy.jpg" alt="Heavyweight Hoodie warna Navy" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">NAVY</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" id="kemeja">
+            <a href="detail-produk.html?id=workwear-flannel-earth" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/workwear-flannel-earth.jpg" alt="Workwear Flannel warna Earth" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">EARTH</span>
+                  <span class="product-price">Rp 259.000</span>
+                </div>
+                <h3 class="product-name">Workwear Flannel</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-bone" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/heavyweight-hoodie-bone.jpg" alt="Heavyweight Hoodie warna Bone" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">BONE</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <!-- Row 4 -->
+          <article class="product-card">
+            <a href="detail-produk.html?id=field-flannel-olive" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/field-flannel-olive.jpg" alt="Field Flannel warna Olive" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">OLIVE</span>
+                  <span class="product-price">Rp 249.000</span>
+                </div>
+                <h3 class="product-name">Field Flannel</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=overshirt-flannel-kobalt" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/overshirt-flannel-kobalt.jpg" alt="Overshirt Flannel warna Kobalt" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">KOBALT</span>
+                  <span class="product-price">Rp 249.000</span>
+                </div>
+                <h3 class="product-name">Overshirt Flannel</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=boxy-tee-navy" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/boxy-tee-navy.jpg" alt="Boxy Tee warna Navy" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">NAVY</span>
+                  <span class="product-price">Rp 129.000</span>
+                </div>
+                <h3 class="product-name">Boxy Tee</h3>
+              </div>
+            </a>
+          </article>
+
+          <!-- Row 5 -->
+          <article class="product-card">
+            <a href="detail-produk.html?id=boxy-tee-hitam" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/boxy-tee-hitam.jpg" alt="Boxy Tee warna Hitam" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">HITAM</span>
+                  <span class="product-price">Rp 129.000</span>
+                </div>
+                <h3 class="product-name">Boxy Tee</h3>
+                <div class="product-rating" aria-label="Rating 5.0 dari 5">
+                  <span class="stars" aria-hidden="true">
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                  </span>
+                  <span class="rating-value">5.0</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=buffalo-check-flannel-merah" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/buffalo-check-flannel-merah.jpg" alt="Buffalo Check Flannel warna Merah" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">MERAH</span>
+                  <span class="product-price">Rp 249.000</span>
+                </div>
+                <h3 class="product-name">Buffalo Check Flannel</h3>
+                <div class="product-rating" aria-label="Rating 4.0 dari 5">
+                  <span class="stars" aria-hidden="true">
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-empty" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                  </span>
+                  <span class="rating-value">4.0</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-hitam" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/heavyweight-hoodie-hitam.jpg" alt="Heavyweight Hoodie warna Hitam" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">HITAM</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+                <div class="product-rating" aria-label="Rating 4.5 dari 5">
+                  <span class="stars" aria-hidden="true">
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    <svg class="star" viewBox="0 0 14 14">
+                      <defs>
+                        <linearGradient id="half-star-45">
+                          <stop offset="50%" stop-color="#141414"/>
+                          <stop offset="50%" stop-color="#d8d8d6"/>
+                        </linearGradient>
+                      </defs>
+                      <path fill="url(#half-star-45)" d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/>
+                    </svg>
+                  </span>
+                  <span class="rating-value">4.5</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FRAYO</span>
+        </a>
+        <p class="footer-tagline">
+          Pakaian harian dengan bahan tebal dan potongan rapi. Diproduksi dalam jumlah kecil di Yogyakarta.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="WhatsApp / Kontak FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.25 5.25H13.75V11.25H8.25L5.25 13.75V11.25H4.25V5.25Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3.25" y="3.25" width="11.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="12.4" cy="5.6" r="0.7" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">BELANJA</h4>
+        <ul class="footer-list">
+          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="#kaos">Kaos</a></li>
+          <li><a href="#kemeja">Kemeja</a></li>
+          <li><a href="#polo">Polo</a></li>
+          <li><a href="#hoodie">Hoodie / Sweater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">AKUN</h4>
+        <ul class="footer-list">
+          <li><a href="login.html">Masuk</a></li>
+          <li><a href="daftar.html">Daftar akun</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+          <li><a href="status-pesanan.html">Riwayat pesanan</a></li>
+          <li><a href="#">Akun saya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">TOKO</h4>
+        <ul class="footer-list">
+          <li><a href="tentang-kami.html">Tentang kami</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="login.html#admin">Panel admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>FRAYO STUDIO &mdash; PREMIUM STREETWEAR</p>
+        <p>&copy; 2026 &middot; JL. KALIURANG KM 5, SLEMAN, YOGYAKARTA</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cart-store.js" defer></script>
+  <script src="../js/katalog.js" defer></script>
+</body>
+</html>

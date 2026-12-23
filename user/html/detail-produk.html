@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loopback Hoodie — FRAYO | Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/detail-produk.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header site-header--bordered">
+    <div class="header-inner">
+      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+            <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">FRAYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" role="search" action="katalog.html" method="get">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
+        </form>
+
+        <a href="login.html" class="icon-btn" aria-label="Akun saya">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.75" r="3.25" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4 16.5C4.55 13.65 6.95 11.75 10 11.75C13.05 11.75 15.45 13.65 16 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a href="keranjang.html" class="icon-btn cart-btn" aria-label="Keranjang belanja">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.75 7.25H15.25L16.15 16.25H3.85L4.75 7.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.25 7.25V5.75C7.25 4.23 8.48 3 10 3C11.52 3 12.75 4.23 12.75 5.75V7.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">BERANDA</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="katalog.html">KATALOG</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="katalog.html" id="breadcrumb-category">HOODIE / SWEATER</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-product" aria-current="page">LOOPBACK HOODIE</span>
+      </nav>
+
+      <!-- Upper Product Showcase -->
+      <section class="detail-layout" aria-labelledby="detail-title">
+        <!-- Left Gallery -->
+        <div class="product-gallery">
+          <div class="gallery-main">
+            <img
+              id="gallery-main-img"
+              src="../../assets/images/loopback-hoodie-heather-detail.jpg"
+              alt="Loopback Hoodie warna Heather"
+              width="407"
+              height="509"
+            >
+          </div>
+
+          <div class="gallery-thumbs" id="gallery-thumbs" role="group" aria-label="Galeri foto produk">
+            <button
+              type="button"
+              class="thumb-btn is-active"
+              data-src="../../assets/images/loopback-hoodie-heather-detail.jpg"
+              aria-label="Tampilan penuh Loopback Hoodie"
+            >
+              <img src="../../assets/images/loopback-hoodie-heather-detail.jpg" alt="">
+            </button>
+            <button
+              type="button"
+              class="thumb-btn"
+              data-src="../../assets/images/loopback-hoodie-heather-closeup.jpg"
+              aria-label="Tampilan close-up Loopback Hoodie"
+            >
+              <img src="../../assets/images/loopback-hoodie-heather-closeup.jpg" alt="">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Product Summary -->
+        <div class="product-summary">
+          <div class="summary-top">
+            <p class="summary-category" id="detail-category-color">HOODIE / SWEATER &middot; HEATHER</p>
+            <p class="stock-status">STOK TERSEDIA</p>
+          </div>
+
+          <h1 class="detail-title" id="detail-title">Loopback Hoodie</h1>
+          <p class="detail-price" id="detail-price">Rp 319.000</p>
+          <p class="detail-desc" id="detail-desc">Hoodie loopback abu-abu heather yang adem.</p>
+
+          <!-- Size Picker -->
+          <div class="size-block">
+            <div class="size-header">
+              <span class="size-label">PILIH UKURAN</span>
+              <button type="button" class="size-guide-trigger" id="open-size-guide">Panduan ukuran</button>
+            </div>
+            <div class="size-row" role="radiogroup" aria-label="Pilih ukuran produk">
+              <button type="button" class="size-choice" role="radio" aria-checked="false" data-size="S">S</button>
+              <button type="button" class="size-choice" role="radio" aria-checked="false" data-size="M">M</button>
+              <button type="button" class="size-choice" role="radio" aria-checked="false" data-size="L">L</button>
+              <button type="button" class="size-choice" role="radio" aria-checked="false" data-size="XL">XL</button>
+            </div>
+          </div>
+
+          <!-- Qty & Action Buttons -->
+          <div class="purchase-controls">
+            <div class="purchase-row">
+              <div class="qty-stepper" aria-label="Jumlah pembelian">
+                <button type="button" class="qty-btn" id="qty-minus" aria-label="Kurangi jumlah">&minus;</button>
+                <span class="qty-value" id="qty-value" aria-live="polite">1</span>
+                <button type="button" class="qty-btn" id="qty-plus" aria-label="Tambah jumlah">+</button>
+              </div>
+              <button type="button" class="btn-action btn-action--primary" id="btn-cart" disabled>Pilih ukuran dulu</button>
+            </div>
+            <button type="button" class="btn-action btn-action--secondary" id="btn-buy" disabled>Beli sekarang</button>
+          </div>
+
+          <!-- Tabs: Bahan & perawatan / Panduan ukuran -->
+          <div class="detail-tabs" id="detail-tabs">
+            <div class="tab-nav" role="tablist" aria-label="Informasi produk">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                id="tab-bahan"
+                aria-selected="true"
+                aria-controls="panel-bahan"
+                data-tab="bahan"
+              >Bahan &amp; perawatan</button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-ukuran"
+                aria-selected="false"
+                aria-controls="panel-ukuran"
+                data-tab="ukuran"
+              >Panduan ukuran</button>
+            </div>
+
+            <div class="tab-panel" id="panel-bahan" role="tabpanel" aria-labelledby="tab-bahan">
+              <p id="detail-material">Loopback terry 320 gsm, 100% katun. Tidak berbulu di dalam, nyaman untuk iklim tropis.</p>
+              <p id="detail-care">Cuci dengan air dingin, jangan diputihkan, setrika suhu rendah dari sisi dalam.</p>
+            </div>
+
+            <div class="tab-panel" id="panel-ukuran" role="tabpanel" aria-labelledby="tab-ukuran" hidden>
+              <table class="size-table">
+                <thead>
+                  <tr>
+                    <th>Ukuran</th>
+                    <th>Lebar Dada</th>
+                    <th>Panjang Badan</th>
+                    <th>Panjang Lengan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>S</td>
+                    <td>54 cm</td>
+                    <td>66 cm</td>
+                    <td>58 cm</td>
+                  </tr>
+                  <tr>
+                    <td>M</td>
+                    <td>57 cm</td>
+                    <td>69 cm</td>
+                    <td>60 cm</td>
+                  </tr>
+                  <tr>
+                    <td>L</td>
+                    <td>60 cm</td>
+                    <td>72 cm</td>
+                    <td>62 cm</td>
+                  </tr>
+                  <tr>
+                    <td>XL</td>
+                    <td>63 cm</td>
+                    <td>75 cm</td>
+                    <td>64 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="reviews-layout">
+          <!-- Left: Rating Summary -->
+          <div class="rating-overview">
+            <p class="section-eyebrow" id="reviews-heading">ULASAN &amp; RATING</p>
+            <p class="rating-score">4.5</p>
+            <div class="stars" aria-label="Rating rata-rata 4.5 dari 5">
+              <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+              <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+              <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+              <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+              <svg class="star" viewBox="0 0 14 14">
+                <defs>
+                  <linearGradient id="detail-half-star">
+                    <stop offset="50%" stop-color="#141414"/>
+                    <stop offset="50%" stop-color="#d8d8d6"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#detail-half-star)" d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/>
+              </svg>
+            </div>
+            <p class="rating-sub">2 ulasan dari pembeli terverifikasi</p>
+
+            <div class="rating-bars" aria-label="Distribusi rating">
+              <div class="rating-bar-row">
+                <span>5</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--100"></div></div>
+                <span>1</span>
+              </div>
+              <div class="rating-bar-row">
+                <span>4</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--100"></div></div>
+                <span>1</span>
+              </div>
+              <div class="rating-bar-row">
+                <span>3</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--0"></div></div>
+                <span>0</span>
+              </div>
+              <div class="rating-bar-row">
+                <span>2</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--0"></div></div>
+                <span>0</span>
+              </div>
+              <div class="rating-bar-row">
+                <span>1</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--0"></div></div>
+                <span>0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Review Items -->
+          <div class="review-list">
+            <article class="review-item">
+              <div class="review-head">
+                <div class="review-author">
+                  <span class="review-avatar" aria-hidden="true">R</span>
+                  <div class="review-author-meta">
+                    <span class="review-name">Rani P.</span>
+                    <span class="stars" aria-label="5 dari 5 bintang">
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <time class="review-date" datetime="2026-12-10">10 Des 2026</time>
+              </div>
+              <p class="review-text">Bahannya tebal banget tapi tetap nyaman. Ukuran L pas oversized.</p>
+              <div class="review-reply">
+                <p class="reply-label">BALASAN FRAYO</p>
+                <p class="reply-text">Terima kasih Kak Rani! Senang hoodienya pas.</p>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div class="review-head">
+                <div class="review-author">
+                  <span class="review-avatar" aria-hidden="true">D</span>
+                  <div class="review-author-meta">
+                    <span class="review-name">Dimas A.</span>
+                    <span class="stars" aria-label="4 dari 5 bintang">
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-filled" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                      <svg class="star is-empty" viewBox="0 0 14 14"><path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <time class="review-date" datetime="2026-12-01">1 Des 2026</time>
+              </div>
+              <p class="review-text">Warna hitamnya pekat, jahitan rapi. Pengiriman agak lama.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 class="related-heading" id="related-heading">Mungkin kamu suka</h2>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-forest" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/heavyweight-hoodie-forest.jpg" alt="Heavyweight Hoodie warna Forest" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">FOREST</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=loopback-hoodie-heather" class="product-link">
+              <div class="product-media">
+                <span class="badge-new">BARU</span>
+                <img src="../../assets/images/loopback-hoodie-heather.jpg" alt="Loopback Hoodie warna Heather" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">HEATHER</span>
+                  <span class="product-price">Rp 319.000</span>
+                </div>
+                <h3 class="product-name">Loopback Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-bone" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/heavyweight-hoodie-bone.jpg" alt="Heavyweight Hoodie warna Bone" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">BONE</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card">
+            <a href="detail-produk.html?id=heavyweight-hoodie-navy" class="product-link">
+              <div class="product-media">
+                <img src="../../assets/images/heavyweight-hoodie-navy.jpg" alt="Heavyweight Hoodie warna Navy" loading="lazy">
+              </div>
+              <div class="product-info">
+                <div class="product-meta-row">
+                  <span class="product-color">NAVY</span>
+                  <span class="product-price">Rp 349.000</span>
+                </div>
+                <h3 class="product-name">Heavyweight Hoodie</h3>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
+              <rect x="9.5" y="9.5" width="9" height="9" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">FRAYO</span>
+        </a>
+        <p class="footer-tagline">
+          Pakaian harian dengan bahan tebal dan potongan rapi. Diproduksi dalam jumlah kecil di Yogyakarta.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="WhatsApp / Kontak FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.25 5.25H13.75V11.25H8.25L5.25 13.75V11.25H4.25V5.25Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram FRAYO">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3.25" y="3.25" width="11.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="12.4" cy="5.6" r="0.7" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">BELANJA</h4>
+        <ul class="footer-list">
+          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="katalog.html#kaos">Kaos</a></li>
+          <li><a href="katalog.html#kemeja">Kemeja</a></li>
+          <li><a href="katalog.html#polo">Polo</a></li>
+          <li><a href="katalog.html#hoodie">Hoodie / Sweater</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">AKUN</h4>
+        <ul class="footer-list">
+          <li><a href="login.html">Masuk</a></li>
+          <li><a href="daftar.html">Daftar akun</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+          <li><a href="status-pesanan.html">Riwayat pesanan</a></li>
+          <li><a href="login.html">Akun saya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">TOKO</h4>
+        <ul class="footer-list">
+          <li><a href="tentang-kami.html">Tentang kami</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="login.html#admin">Panel admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>FRAYO STUDIO &mdash; PREMIUM STREETWEAR</p>
+        <p>&copy; 2026 &middot; JL. KALIURANG KM 5, SLEMAN, YOGYAKARTA</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/cart-store.js" defer></script>
+
+  <script src="../js/detail-produk.js" defer></script>
+</body>
+</html>
