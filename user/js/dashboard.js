@@ -199,6 +199,22 @@
     let activeIndex = null;
     let leaveTimer = null;
     let swayTimer = null;
+    let isEntering = false;
+    let entranceRafId = null;
+    let entranceStartTimer = null;
+
+    function cancelEntrance() {
+      if (entranceStartTimer !== null) {
+        clearTimeout(entranceStartTimer);
+        entranceStartTimer = null;
+      }
+      if (entranceRafId !== null) {
+        cancelAnimationFrame(entranceRafId);
+        entranceRafId = null;
+      }
+      isEntering = false;
+      rail.classList.remove('is-entering');
+    }
 
     function getMetrics() {
       const stageW = stage.clientWidth || 1200;
@@ -252,6 +268,9 @@
     }
 
     function setActive(index) {
+      if (isEntering) {
+        cancelEntrance();
+      }
       if (leaveTimer) {
         clearTimeout(leaveTimer);
         leaveTimer = null;
@@ -302,9 +321,85 @@
     });
 
     window.addEventListener('resize', function () {
-      applyLayout(false);
+      if (!isEntering) {
+        applyLayout(false);
+      }
     });
 
-    applyLayout(false);
+    function runEntranceAnimation() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        applyLayout(false);
+        return;
+      }
+
+      const STAGGER_MS = 55;
+      const SLIDE_MS = 850;
+      const TOTAL_ITEM_MS = 1200;
+
+      const stageW = stage.clientWidth || window.innerWidth || 1200;
+      const initialStartX = -(stageW / 2 + 240);
+
+      isEntering = true;
+      rail.classList.add('is-entering');
+
+      garments.forEach(function (el, i) {
+        el.style.setProperty('--x', initialStartX.toFixed(1) + 'px');
+        el.style.setProperty('--sway', '6.50deg');
+        el.style.zIndex = String(i + 2);
+        el.classList.remove('is-open');
+      });
+
+      let startTime = null;
+
+      function tick(now) {
+        if (!isEntering) return;
+        if (startTime === null) startTime = now;
+
+        const metrics = getMetrics();
+        const curStageW = stage.clientWidth || window.innerWidth || 1200;
+        const curStartX = -(curStageW / 2 + 240);
+        let allDone = true;
+
+        garments.forEach(function (el, i) {
+          const order = (count - 1) - i;
+          const elapsed = (now - startTime) - order * STAGGER_MS;
+          let x = curStartX;
+          let sway = 6.5;
+
+          if (elapsed <= 0) {
+            allDone = false;
+          } else {
+            const u = Math.min(1, elapsed / SLIDE_MS);
+            const eased = 1 - Math.pow(1 - u, 4);
+            const targetX = (i - mid) * metrics.step;
+            x = curStartX + (targetX - curStartX) * eased;
+
+            const p = Math.min(1, elapsed / TOTAL_ITEM_MS);
+            sway = p >= 1 ? 0 : 6.5 * Math.pow(1 - p, 1.35) * Math.cos(p * Math.PI * 2);
+            if (p < 1) allDone = false;
+          }
+
+          el.style.setProperty('--x', x.toFixed(1) + 'px');
+          el.style.setProperty('--sway', sway.toFixed(2) + 'deg');
+        });
+
+        if (!allDone) {
+          entranceRafId = requestAnimationFrame(tick);
+        } else {
+          cancelEntrance();
+          applyLayout(false);
+        }
+      }
+
+      entranceStartTimer = setTimeout(function () {
+        entranceStartTimer = null;
+        if (isEntering) {
+          entranceRafId = requestAnimationFrame(tick);
+        }
+      }, 80);
+    }
+
+    runEntranceAnimation();
   })();
 })();
