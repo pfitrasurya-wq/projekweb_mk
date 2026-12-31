@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!-- ========================================================================
+     FRAYO — Halaman Status Pesanan Interaktif (user/html/status-pesanan.html)
+     Pelacakan 5 tahap progres pesanan (Menunggu pembayaran hingga Diterima)
+     lengkap dengan rincian barang, pembayaran, alamat, dan riwayat waktu.
+     ======================================================================== -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -7,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/index.css">
   <link rel="stylesheet" href="../css/status-pesanan.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header class="site-header site-header--bordered">
     <div class="header-inner">
-      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+      <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -25,7 +30,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="../../index.html" class="nav-link">Beranda</a>
         <a href="katalog.html" class="nav-link">Katalog</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
@@ -60,14 +65,14 @@
 
   <main class="status-page">
     <div class="container">
-      <!-- Breadcrumb -->
+      <!-- Navigasi Breadcrumb -->
       <nav class="status-breadcrumb" aria-label="Breadcrumb">
         <a href="status-pesanan.html">RIWAYAT PESANAN</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <span class="breadcrumb-current" id="breadcrumb-order" aria-current="page">FRY-VUCE</span>
       </nav>
 
-      <!-- Header -->
+      <!-- Header Nomor Pesanan & Badge Status -->
       <header class="status-header">
         <div>
           <p class="section-eyebrow" id="order-date-eyebrow">DIPESAN 15 DES, 16.52</p>
@@ -76,15 +81,15 @@
         <span class="status-pill status-pill--verify" id="order-status-pill">Menunggu verifikasi</span>
       </header>
 
-      <!-- 5-Step Progress Tracker -->
+      <!-- Kartu Stepper Pelacakan 5 Tahap Interaktif -->
       <section class="stepper-card" aria-label="Tahapan status pesanan">
         <ol class="stepper-list" id="stepper-list"></ol>
         <p class="stepper-hint">Klik tahap di atas atau tombol di bawah untuk simulasi perubahan status pesanan.</p>
       </section>
 
-      <!-- 2-Column Detail Layout -->
+      <!-- Tata Letak Detail 2 Kolom -->
       <div class="status-layout">
-        <!-- Left Column: Items & Actions -->
+        <!-- Kolom Kiri: Daftar Produk & Tombol Aksi Kontekstual -->
         <div class="status-main-col">
           <section class="detail-card" aria-labelledby="items-heading">
             <h2 class="card-heading" id="items-heading">Rincian produk</h2>
@@ -94,7 +99,7 @@
           <div class="status-actions-bar" id="status-actions-bar"></div>
         </div>
 
-        <!-- Right Column: Payment, Address, Status Log -->
+        <!-- Kolom Kanan: Ringkasan Pembayaran, Alamat & Log Riwayat -->
         <aside class="status-sidebar" aria-label="Informasi pesanan">
           <section class="detail-card" aria-labelledby="pay-heading">
             <h2 class="card-heading" id="pay-heading">Pembayaran</h2>
@@ -132,11 +137,11 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Global -->
   <footer class="site-footer" id="tentang-kami">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
           <span class="brand-mark brand-mark--lg" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -167,7 +172,7 @@
       <div class="footer-col">
         <h4 class="footer-heading">BELANJA</h4>
         <ul class="footer-list">
-          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="katalog.html#kaos">Kaos</a></li>
           <li><a href="katalog.html#kemeja">Kemeja</a></li>
@@ -206,6 +211,7 @@
     </div>
   </footer>
 
+  <!-- Skrip JavaScript: store keranjang global & logika pelacakan status pesanan -->
   <script src="../js/cart-store.js" defer></script>
   <script src="../js/status-pesanan.js" defer></script>
 </body>

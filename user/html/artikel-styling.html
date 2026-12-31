@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!-- ========================================================================
+     FRAYO — Artikel Blog: Styling Flanel (user/html/artikel-styling.html)
+     Artikel inspirasi memadukan satu kemeja flanel menjadi tiga gaya
+     berbeda untuk pemakaian santai maupun rapi sepanjang minggu.
+     ======================================================================== -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -7,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/index.css">
   <link rel="stylesheet" href="../css/artikel.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header class="site-header site-header--bordered">
     <div class="header-inner">
-      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+      <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -25,7 +30,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="../../index.html" class="nav-link">Beranda</a>
         <a href="katalog.html" class="nav-link">Katalog</a>
         <a href="blog.html" class="nav-link is-active" aria-current="page">Blog</a>
         <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
@@ -60,9 +65,9 @@
 
   <main class="article-page">
     <div class="container">
-      <!-- Breadcrumb -->
+      <!-- Navigasi Breadcrumb Artikel -->
       <nav class="article-breadcrumb" aria-label="Breadcrumb">
-        <a href="dashboard.html">Beranda</a>
+        <a href="../../index.html">Beranda</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <a href="blog.html">Blog</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
@@ -70,7 +75,7 @@
       </nav>
 
       <article>
-        <!-- Article Header -->
+        <!-- Header Metadata, Judul, dan Lead Artikel -->
         <header class="article-header article-measure">
           <div class="article-meta">
             <span class="meta-cat">STYLING</span>
@@ -85,12 +90,12 @@
           </p>
         </header>
 
-        <!-- Hero Image -->
+        <!-- Gambar Utama (Hero) Artikel -->
         <div class="article-hero-media">
           <img src="../../assets/images/artikel-styling.jpg" alt="Satu kemeja flanel, tiga gaya untuk seminggu" width="358" height="268">
         </div>
 
-        <!-- Body Copy -->
+        <!-- Isi Paragraf Artikel -->
         <div class="article-body article-measure">
           <p>
             Kemeja flanel katun sikat memiliki tekstur lembut namun cukup berstruktur untuk menjadi luar maupun dalaman. Di iklim tropis, ketebalan sedang membuatnya tetap sejuk dipakai sepanjang hari tanpa terasa kaku.
@@ -107,7 +112,7 @@
         </div>
       </article>
 
-      <!-- Related Products -->
+      <!-- Rekomendasi Produk Terkait -->
       <section class="article-related-products" aria-labelledby="related-title">
         <p class="section-eyebrow">DALAM ARTIKEL INI</p>
         <h2 class="sub-section-title" id="related-title">Produk terkait</h2>
@@ -160,7 +165,7 @@
         </div>
       </section>
 
-      <!-- More Articles -->
+      <!-- Rekomendasi Artikel Lainnya -->
       <section class="article-more" aria-labelledby="more-title">
         <div class="article-more-header">
           <h2 class="sub-section-title" id="more-title">Artikel lainnya</h2>
@@ -219,11 +224,11 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Global -->
   <footer class="site-footer" id="tentang-kami">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
           <span class="brand-mark brand-mark--lg" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -254,7 +259,7 @@
       <div class="footer-col">
         <h4 class="footer-heading">BELANJA</h4>
         <ul class="footer-list">
-          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="katalog.html#kaos">Kaos</a></li>
           <li><a href="katalog.html#kemeja">Kemeja</a></li>
@@ -293,6 +298,7 @@
     </div>
   </footer>
 
+  <!-- Skrip JavaScript: store keranjang global untuk sinkronisasi badge keranjang -->
   <script src="../js/cart-store.js" defer></script>
 </body>
 </html>

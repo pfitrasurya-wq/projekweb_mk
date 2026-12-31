@@ -1,9 +1,17 @@
+/* ==========================================================================
+   FRAYO — Halaman Checkout (user/js/checkout.js)
+   Menampilkan ringkasan belanja, menghitung total berdasarkan metode pengiriman,
+   memvalidasi formulir penerima, membuat kode pesanan unik (FRY-XXXX), dan
+   menyimpan pesanan baru ke localStorage sebelum mengarahkan ke konfirmasi.
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
+  // Kunci penyimpanan riwayat pesanan di localStorage
   const ORDERS_KEY = 'frayo_orders_v1';
 
+  // Referensi elemen DOM untuk form, ringkasan belanja, dan pilihan kurir/pembayaran
   const form = document.getElementById('checkout-form');
   const layoutEl = document.getElementById('checkout-layout');
   const successEl = document.getElementById('checkout-success');
@@ -19,6 +27,7 @@
   const shippingInputs = document.querySelectorAll('input[name="pengiriman"]');
   const paymentInputs = document.querySelectorAll('input[name="pembayaran"]');
 
+  // Mengambil opsi pengiriman yang sedang dipilih beserta biaya ongkirnya
   function getSelectedShipping() {
     const checked = document.querySelector('input[name="pengiriman"]:checked');
     if (!checked) return { value: 'reguler', label: 'Reguler (3–5 hari)', cost: 15000 };
@@ -29,6 +38,7 @@
     };
   }
 
+  // Mengambil opsi metode pembayaran yang sedang dipilih
   function getSelectedPayment() {
     const checked = document.querySelector('input[name="pembayaran"]:checked');
     if (!checked) return { value: 'bca', label: 'Transfer BCA' };
@@ -38,6 +48,7 @@
     };
   }
 
+  // Memberi kelas .is-selected pada kartu opsi radio yang aktif
   function syncOptionCardUI(inputs) {
     inputs.forEach(function (input) {
       const card = input.closest('.option-card');
@@ -45,6 +56,7 @@
     });
   }
 
+  // Merender daftar ringkasan barang, subtotal, ongkos kirim, dan total tagihan
   function renderSummary() {
     const items = store.getItems();
     const shipping = getSelectedShipping();
@@ -92,6 +104,7 @@
     }
   }
 
+  // Menyimpan pesanan baru ke urutan teratas daftar pesanan di localStorage
   function saveOrder(order) {
     try {
       const raw = localStorage.getItem(ORDERS_KEY);
@@ -104,6 +117,7 @@
     }
   }
 
+  // Listener perubahan pilihan kurir (memperbarui total tagihan) dan metode pembayaran
   shippingInputs.forEach(function (input) {
     input.addEventListener('change', function () {
       syncOptionCardUI(shippingInputs);
@@ -117,6 +131,7 @@
     });
   });
 
+  // Handler submit form checkout: validasi, buat kode pesanan, simpan, kosongkan keranjang, redirect
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -174,6 +189,7 @@
     });
   }
 
+  // Sinkronisasi lintas tab dan inisialisasi tampilan ringkasan awal
   window.addEventListener('storage', renderSummary);
   syncOptionCardUI(shippingInputs);
   syncOptionCardUI(paymentInputs);

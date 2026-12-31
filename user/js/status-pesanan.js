@@ -1,9 +1,16 @@
+/* ==========================================================================
+   FRAYO — Halaman Status Pesanan Interaktif (user/js/status-pesanan.js)
+   Melacak progres pesanan melalui 5 tahap (Menunggu pembayaran hingga Diterima),
+   mencatat riwayat waktu setiap perubahan, menampilkan rincian item & pembayaran,
+   serta menyediakan aksi kontekstual dan tombol "Pesan lagi".
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
   const ORDERS_KEY = 'frayo_orders_v1';
 
+  // Konfigurasi 5 tahapan status pesanan beserta kelas badge warnanya
   const STEPS = [
     { key: 'pending', label: 'Menunggu pembayaran', pillClass: 'status-pill--pending' },
     { key: 'verify', label: 'Menunggu verifikasi', pillClass: 'status-pill--verify' },
@@ -17,6 +24,7 @@
     '<path d="M3.5 8.25L6.5 11.25L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
     '</svg>';
 
+  // Data pesanan contoh jika halaman dibuka langsung tanpa melakukan checkout
   const DEMO_ORDER = {
     id: 'FRY-VUCE',
     createdAt: '2026-12-15T16:52:00',
@@ -38,6 +46,7 @@
     ]
   };
 
+  // Helper membaca dan menyimpan daftar pesanan di localStorage
   function getOrders() {
     try {
       const raw = localStorage.getItem(ORDERS_KEY);
@@ -56,6 +65,7 @@
     }
   }
 
+  // Memformat waktu ISO menjadi teks singkat bahasa Indonesia (contoh: "15 Des, 16.52")
   function formatShortTime(iso) {
     if (!iso) return '';
     const d = new Date(iso);
@@ -66,6 +76,7 @@
     return d.getDate() + ' ' + months[d.getMonth()] + ', ' + hh + '.' + mm;
   }
 
+  // Menjamin struktur stepIndex dan array history selalu lengkap pada data pesanan
   function normalizeOrder(order) {
     const out = Object.assign({}, order);
     if (typeof out.stepIndex !== 'number') {
@@ -85,6 +96,7 @@
     return out;
   }
 
+  // Memilih pesanan aktif berdasarkan ?order=, pesanan terbaru, atau fallback DEMO_ORDER
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('order');
   const paidFlag = params.get('paid') === '1';
@@ -123,6 +135,7 @@
   const addressEl = document.getElementById('order-address');
   const historyEl = document.getElementById('order-history-list');
 
+  // Menyimpan perubahan status pesanan aktif ke localStorage (jika bukan data demo)
   function persistActiveOrder() {
     if (!isPersisted) return;
     const list = getOrders();
@@ -133,6 +146,7 @@
     }
   }
 
+  // Mengubah tahap pesanan aktif, memperbarui riwayat waktu, dan merender ulang tampilan
   function setStep(targetIndex, toastMsg) {
     const clamped = Math.max(0, Math.min(STEPS.length - 1, targetIndex));
     if (clamped === activeOrder.stepIndex) return;
@@ -161,6 +175,7 @@
     return entry ? formatShortTime(entry.time) : '';
   }
 
+  // Merender seluruh isi halaman status pesanan sesuai tahap aktif
   function render() {
     const stepMeta = STEPS[activeOrder.stepIndex];
 
@@ -173,7 +188,7 @@
       pillEl.className = 'status-pill ' + stepMeta.pillClass;
     }
 
-    // 5-Step Stepper
+    // Stepper interaktif 5 tahap
     if (stepperEl) {
       stepperEl.innerHTML = STEPS.map(function (step, idx) {
         const cls = idx < activeOrder.stepIndex
@@ -195,7 +210,7 @@
       }).join('');
     }
 
-    // Order Items
+    // Daftar produk yang dipesan
     if (itemsEl) {
       itemsEl.innerHTML = activeOrder.items.map(function (item) {
         const product = store.CATALOG[item.slug];
@@ -215,7 +230,7 @@
       }).join('');
     }
 
-    // Contextual Interactive Actions
+    // Tombol aksi kontekstual sesuai tahap pesanan saat ini
     if (actionsEl) {
       let html = '';
       if (activeOrder.stepIndex === 0) {
@@ -236,7 +251,7 @@
       actionsEl.innerHTML = html;
     }
 
-    // Payment Summary
+    // Ringkasan pembayaran
     if (subtotalEl) subtotalEl.textContent = store.formatRupiah(activeOrder.subtotal);
     if (shipLabelEl) shipLabelEl.textContent = activeOrder.shipping || 'Pengiriman';
     if (shipCostEl) {
@@ -247,7 +262,7 @@
     if (totalEl) totalEl.textContent = store.formatRupiah(activeOrder.total);
     if (payMethodEl) payMethodEl.textContent = activeOrder.payment || '-';
 
-    // Address
+    // Alamat pengiriman
     if (addressEl) {
       const line1 = activeOrder.recipient + ' · ' + activeOrder.whatsapp;
       const line2 = activeOrder.addressLine || activeOrder.address || '';
@@ -255,7 +270,7 @@
       addressEl.innerHTML = [line1, line2, line3].filter(Boolean).join('<br>');
     }
 
-    // History Log (newest first)
+    // Log riwayat perubahan status (diurutkan dari yang terbaru)
     if (historyEl) {
       const reversed = activeOrder.history.slice().reverse();
       historyEl.innerHTML = reversed.map(function (entry) {
@@ -269,7 +284,7 @@
     }
   }
 
-  // Click any step node directly
+  // Klik langsung pada bulatan stepper untuk berpindah tahap (simulasi interaktif)
   if (stepperEl) {
     stepperEl.addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-step]');
@@ -279,7 +294,7 @@
     });
   }
 
-  // Action buttons
+  // Listener tombol aksi lanjut tahap maupun tombol "Pesan lagi"
   if (actionsEl) {
     actionsEl.addEventListener('click', function (e) {
       const stepBtn = e.target.closest('button[data-next-step]');

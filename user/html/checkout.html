@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!-- ========================================================================
+     FRAYO — Halaman Checkout (user/html/checkout.html)
+     Formulir penyelesaian pesanan berisi data penerima, pilihan metode kurir,
+     pilihan pembayaran, dan ringkasan biaya belanja sebelum membuat pesanan.
+     ======================================================================== -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -7,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/index.css">
   <link rel="stylesheet" href="../css/checkout.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header class="site-header site-header--bordered">
     <div class="header-inner">
-      <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+      <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -25,7 +30,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="dashboard.html" class="nav-link">Beranda</a>
+        <a href="../../index.html" class="nav-link">Beranda</a>
         <a href="katalog.html" class="nav-link">Katalog</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="tentang-kami.html" class="nav-link">Tentang Kami</a>
@@ -60,23 +65,23 @@
 
   <main class="checkout-page">
     <div class="container">
-      <!-- Breadcrumb -->
+      <!-- Navigasi Breadcrumb -->
       <nav class="checkout-breadcrumb" aria-label="Breadcrumb">
         <a href="keranjang.html">KERANJANG</a>
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <span class="breadcrumb-current" aria-current="page">CHECKOUT</span>
       </nav>
 
-      <!-- Page Header -->
+      <!-- Header Halaman Checkout -->
       <header class="checkout-header">
         <p class="section-eyebrow" id="checkout-step-eyebrow">LANGKAH 1 DARI 2</p>
         <h1 class="checkout-title" id="checkout-title">Checkout</h1>
       </header>
 
-      <!-- Checkout 2-Column Layout -->
+      <!-- Tata Letak 2 Kolom: Formulir Checkout & Ringkasan Sticky -->
       <div class="checkout-layout" id="checkout-layout">
         <form id="checkout-form" class="checkout-steps" novalidate>
-          <!-- Step 1: Kontak & alamat -->
+          <!-- Langkah 1: Data Kontak & Alamat Penerima -->
           <section class="step-section" aria-labelledby="step-1-title">
             <h2 class="step-heading" id="step-1-title">
               <span class="step-badge" aria-hidden="true">1</span>
@@ -161,7 +166,7 @@
             </div>
           </section>
 
-          <!-- Step 2: Metode pengiriman -->
+          <!-- Langkah 2: Pilihan Metode Pengiriman (Reguler/Express/Ambil di Toko) -->
           <section class="step-section" aria-labelledby="step-2-title">
             <h2 class="step-heading" id="step-2-title">
               <span class="step-badge" aria-hidden="true">2</span>
@@ -229,7 +234,7 @@
             </div>
           </section>
 
-          <!-- Step 3: Metode pembayaran -->
+          <!-- Langkah 3: Pilihan Metode Pembayaran (Bank/QRIS/E-Wallet) -->
           <section class="step-section" aria-labelledby="step-3-title">
             <h2 class="step-heading" id="step-3-title">
               <span class="step-badge" aria-hidden="true">3</span>
@@ -272,7 +277,7 @@
           </section>
         </form>
 
-        <!-- Right Sticky Summary -->
+        <!-- Kolom Kanan: Kartu Ringkasan Belanja (Sticky) -->
         <aside class="checkout-summary-card" aria-label="Ringkasan pesanan">
           <h2 class="summary-heading">Ringkasan</h2>
 
@@ -300,7 +305,7 @@
         </aside>
       </div>
 
-      <!-- Order Confirmation (Langkah 2) -->
+      <!-- Panel Tampilan Konfirmasi Berhasil -->
       <section class="checkout-success" id="checkout-success" aria-label="Pesanan berhasil dibuat" hidden>
         <div class="success-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
@@ -338,17 +343,17 @@
 
         <div class="success-actions">
           <a href="katalog.html" class="success-btn-primary">Lanjut belanja</a>
-          <a href="dashboard.html" class="success-btn-secondary">Kembali ke beranda</a>
+          <a href="../../index.html" class="success-btn-secondary">Kembali ke beranda</a>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Global -->
   <footer class="site-footer" id="tentang-kami">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="dashboard.html" class="brand" aria-label="FRAYO Beranda">
+        <a href="../../index.html" class="brand" aria-label="FRAYO Beranda">
           <span class="brand-mark brand-mark--lg" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25"/>
@@ -379,7 +384,7 @@
       <div class="footer-col">
         <h4 class="footer-heading">BELANJA</h4>
         <ul class="footer-list">
-          <li><a href="dashboard.html">Beranda</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
           <li><a href="katalog.html">Katalog</a></li>
           <li><a href="katalog.html#kaos">Kaos</a></li>
           <li><a href="katalog.html#kemeja">Kemeja</a></li>
@@ -418,6 +423,7 @@
     </div>
   </footer>
 
+  <!-- Skrip JavaScript: store keranjang global & logika validasi/submit checkout -->
   <script src="../js/cart-store.js" defer></script>
   <script src="../js/checkout.js" defer></script>
 </body>

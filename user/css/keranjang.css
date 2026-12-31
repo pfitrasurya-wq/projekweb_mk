@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Keranjang Belanja (Empty & Filled States)
-   (user/css/keranjang.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Keranjang Belanja (user/css/keranjang.css)
+   Menggunakan variabel desain dari index.css untuk tampilan keranjang
+   kosong (empty state), daftar barang terisi, stepper jumlah, dan ringkasan harga.
    ========================================================================== */
 
 .site-header--bordered {
@@ -54,7 +55,7 @@
   color: var(--text-primary);
 }
 
-/* Empty State (04 Keranjang kosong) */
+/* Tampilan saat keranjang masih kosong */
 .cart-empty {
   display: flex;
   flex-direction: column;
@@ -102,7 +103,7 @@
   opacity: 0.88;
 }
 
-/* Filled State (05 Keranjang) */
+/* Tampilan saat keranjang sudah berisi produk */
 .cart-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -243,7 +244,7 @@
   height: 13px;
 }
 
-/* Summary Card */
+/* Kartu ringkasan subtotal & estimasi ongkos kirim */
 .cart-summary-card {
   position: sticky;
   top: 88px;
@@ -341,7 +342,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 960px) {

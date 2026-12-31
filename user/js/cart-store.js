@@ -1,7 +1,21 @@
+/* ==========================================================================
+   FRAYO — Store Keranjang Belanja Global (user/js/cart-store.js)
+   Mengelola data katalog 15 produk, penyimpanan localStorage keranjang,
+   sinkronisasi badge ikon keranjang lintas tab, dan notifikasi toast global.
+   Diekspor ke objek global: window.FrayoCart
+   ========================================================================== */
 (function () {
+  // Menentukan prefix path relatif berdasarkan lokasi halaman saat ini
+  // (di dalam folder /user/html/ atau langsung di root proyek seperti index.html)
+  const IN_USER_HTML = /\/user\/html\//i.test(window.location.pathname.replace(/\\/g, '/'));
+  const ASSET_PREFIX = IN_USER_HTML ? '../../' : '';
+  const PAGE_PREFIX = IN_USER_HTML ? '' : 'user/html/';
+
+  // Kunci penyimpanan keranjang di localStorage & estimasi ongkos kirim default
   const STORAGE_KEY = 'frayo_cart_v1';
   const SHIPPING_ESTIMATE = 15000;
 
+  // Data master 15 produk FRAYO beserta harga, kategori, warna, foto, dan detail bahan
   const CATALOG = {
     'pique-polo-navy': {
       slug: 'pique-polo-navy',
@@ -15,7 +29,7 @@
       isNew: true,
       defaultOrder: 1,
       desc: 'Polo pique katun bernapas dengan kerah rapi warna navy.',
-      image: '../../assets/images/pique-polo-navy.jpg',
+      image: ASSET_PREFIX + 'assets/images/pique-polo-navy.jpg',
       material: 'Katun pique 220 gsm dengan struktur berpori yang tetap sejuk dipakai seharian.',
       care: 'Cuci dengan air dingin, balik saat menjemur, setrika suhu sedang.'
     },
@@ -31,9 +45,9 @@
       isNew: true,
       defaultOrder: 2,
       desc: 'Hoodie loopback abu-abu heather yang adem.',
-      image: '../../assets/images/loopback-hoodie-heather.jpg',
-      detailImage: '../../assets/images/loopback-hoodie-heather-detail.jpg',
-      closeup: '../../assets/images/loopback-hoodie-heather-closeup.jpg',
+      image: ASSET_PREFIX + 'assets/images/loopback-hoodie-heather.jpg',
+      detailImage: ASSET_PREFIX + 'assets/images/loopback-hoodie-heather-detail.jpg',
+      closeup: ASSET_PREFIX + 'assets/images/loopback-hoodie-heather-closeup.jpg',
       material: 'Loopback terry 320 gsm, 100% katun. Tidak berbulu di dalam, nyaman untuk iklim tropis.',
       care: 'Cuci dengan air dingin, jangan diputihkan, setrika suhu rendah dari sisi dalam.'
     },
@@ -49,7 +63,7 @@
       isNew: true,
       defaultOrder: 3,
       desc: 'Kaos potongan boxy berbahan katun tebal warna krem.',
-      image: '../../assets/images/boxy-tee-krem.jpg',
+      image: ASSET_PREFIX + 'assets/images/boxy-tee-krem.jpg',
       material: 'Katun combed 240 gsm heavyweight dengan kerah rib tebal yang tidak mudah melar.',
       care: 'Cuci dengan air dingin, jemur mendatar agar siluet bahu tetap rapi.'
     },
@@ -65,7 +79,7 @@
       isNew: true,
       defaultOrder: 4,
       desc: 'Kaos potongan boxy warna hijau forest yang tenang.',
-      image: '../../assets/images/boxy-tee-forest.jpg',
+      image: ASSET_PREFIX + 'assets/images/boxy-tee-forest.jpg',
       material: 'Katun combed 240 gsm heavyweight dengan kerah rib tebal yang tidak mudah melar.',
       care: 'Cuci dengan air dingin, hindari pengering panas untuk menjaga kepekatan warna.'
     },
@@ -81,7 +95,7 @@
       isNew: true,
       defaultOrder: 5,
       desc: 'Hoodie fleece tebal warna forest dengan siluet oversized rapi.',
-      image: '../../assets/images/heavyweight-hoodie-forest.jpg',
+      image: ASSET_PREFIX + 'assets/images/heavyweight-hoodie-forest.jpg',
       material: 'Fleece katun 330 gsm yang kokoh di luar dan lembut di bagian dalam.',
       care: 'Balik hoodie sebelum dicuci, gunakan air dingin, jemur mendatar tanpa mesin pengering.'
     },
@@ -97,7 +111,7 @@
       isNew: false,
       defaultOrder: 6,
       desc: 'Polo pique katun warna krem netral yang mudah dipadukan.',
-      image: '../../assets/images/pique-polo-krem.jpg',
+      image: ASSET_PREFIX + 'assets/images/pique-polo-krem.jpg',
       material: 'Katun pique 220 gsm dengan struktur berpori yang tetap sejuk dipakai seharian.',
       care: 'Cuci terpisah dari warna gelap, jangan gunakan pemutih, setrika suhu sedang.'
     },
@@ -113,7 +127,7 @@
       isNew: false,
       defaultOrder: 7,
       desc: 'Hoodie fleece tebal warna navy klasik untuk pemakaian harian.',
-      image: '../../assets/images/heavyweight-hoodie-navy.jpg',
+      image: ASSET_PREFIX + 'assets/images/heavyweight-hoodie-navy.jpg',
       material: 'Fleece katun 330 gsm yang kokoh di luar dan lembut di bagian dalam.',
       care: 'Balik hoodie sebelum dicuci, gunakan air dingin, simpan dengan cara dilipat.'
     },
@@ -129,7 +143,7 @@
       isNew: false,
       defaultOrder: 8,
       desc: 'Kemeja flanel kotak-kotak bernuansa earth dengan saku dada.',
-      image: '../../assets/images/workwear-flannel-earth.jpg',
+      image: ASSET_PREFIX + 'assets/images/workwear-flannel-earth.jpg',
       material: 'Katun flanel sikat 210 gsm yang lembut dan cukup berstruktur sebagai outer.',
       care: 'Cuci dengan air dingin, kancingkan saat menjemur agar bentuk kerah tetap tegak.'
     },
@@ -145,7 +159,7 @@
       isNew: false,
       defaultOrder: 9,
       desc: 'Hoodie fleece tebal warna bone netral yang hangat.',
-      image: '../../assets/images/heavyweight-hoodie-bone.jpg',
+      image: ASSET_PREFIX + 'assets/images/heavyweight-hoodie-bone.jpg',
       material: 'Fleece katun 330 gsm yang kokoh di luar dan lembut di bagian dalam.',
       care: 'Cuci terpisah dari pakaian berwarna gelap, gunakan deterjen cair tanpa pemutih.'
     },
@@ -161,7 +175,7 @@
       isNew: false,
       defaultOrder: 10,
       desc: 'Kemeja flanel motif gelap warna olive untuk layering harian.',
-      image: '../../assets/images/field-flannel-olive.jpg',
+      image: ASSET_PREFIX + 'assets/images/field-flannel-olive.jpg',
       material: 'Katun flanel sikat 200 gsm, adem untuk cuaca tropis dan tidak mudah kusut.',
       care: 'Cuci dengan air dingin, hindari pemutih, setrika suhu sedang.'
     },
@@ -177,7 +191,7 @@
       isNew: false,
       defaultOrder: 11,
       desc: 'Overshirt flanel biru kobalt yang serbaguna dipakai terbuka.',
-      image: '../../assets/images/overshirt-flannel-kobalt.jpg',
+      image: ASSET_PREFIX + 'assets/images/overshirt-flannel-kobalt.jpg',
       material: 'Katun flanel sikat 210 gsm dengan potongan santai untuk lapisan luar.',
       care: 'Cuci dengan air dingin, jemur di tempat teduh untuk menjaga warna biru tetap tajam.'
     },
@@ -193,7 +207,7 @@
       isNew: false,
       defaultOrder: 12,
       desc: 'Kaos harian boxy warna navy pekat berpotongan rileks.',
-      image: '../../assets/images/boxy-tee-navy.jpg',
+      image: ASSET_PREFIX + 'assets/images/boxy-tee-navy.jpg',
       material: 'Katun combed 240 gsm heavyweight dengan kerah rib tebal yang tidak mudah melar.',
       care: 'Cuci terbalik dengan air dingin, setrika suhu sedang dari sisi dalam.'
     },
@@ -209,7 +223,7 @@
       isNew: false,
       defaultOrder: 13,
       desc: 'Kaos esensial boxy warna hitam pekat yang tahan cuci.',
-      image: '../../assets/images/boxy-tee-hitam.jpg',
+      image: ASSET_PREFIX + 'assets/images/boxy-tee-hitam.jpg',
       material: 'Katun combed 240 gsm heavyweight dengan kerah rib tebal yang tidak mudah melar.',
       care: 'Cuci terbalik dengan air dingin, hindari sinar matahari langsung saat menjemur.'
     },
@@ -225,7 +239,7 @@
       isNew: false,
       defaultOrder: 14,
       desc: 'Kemeja flanel motif buffalo check merah hitam yang ikonik.',
-      image: '../../assets/images/buffalo-check-flannel-merah.jpg',
+      image: ASSET_PREFIX + 'assets/images/buffalo-check-flannel-merah.jpg',
       material: 'Katun flanel sikat 210 gsm dengan kancing doff dan saku dada berpenutup.',
       care: 'Cuci terpisah pada pencucian pertama dengan air dingin, setrika suhu sedang.'
     },
@@ -241,17 +255,19 @@
       isNew: false,
       defaultOrder: 15,
       desc: 'Hoodie fleece tebal warna hitam pekat dengan jahitan ganda.',
-      image: '../../assets/images/heavyweight-hoodie-hitam.jpg',
+      image: ASSET_PREFIX + 'assets/images/heavyweight-hoodie-hitam.jpg',
       material: 'Fleece katun 330 gsm yang kokoh di luar dan lembut di bagian dalam.',
       care: 'Balik hoodie sebelum dicuci, gunakan air dingin, hindari sinar matahari langsung.'
     }
   };
 
+  // Mengubah angka menjadi format mata uang Rupiah (contoh: 179000 -> "Rp 179.000")
   function formatRupiah(amount) {
     const num = Math.max(0, Math.round(Number(amount) || 0));
     return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
+  // Mengambil daftar item valid dari localStorage (membuang data rusak/tidak ada di katalog)
   function getItems() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -266,6 +282,7 @@
     }
   }
 
+  // Menyimpan daftar item ke localStorage lalu memperbarui badge keranjang di header
   function saveItems(items) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -275,12 +292,14 @@
     syncBadges();
   }
 
+  // Menghitung total kuantitas seluruh barang di keranjang
   function getCount() {
     return getItems().reduce(function (sum, item) {
       return sum + Number(item.qty || 0);
     }, 0);
   }
 
+  // Menghitung subtotal harga seluruh barang di keranjang (sebelum ongkir)
   function getSubtotal() {
     return getItems().reduce(function (sum, item) {
       const product = CATALOG[item.slug];
@@ -288,6 +307,7 @@
     }, 0);
   }
 
+  // Memperbarui angka pada badge keranjang dan atribut aria-label tombol keranjang
   function syncBadges() {
     const total = getCount();
     document.querySelectorAll('.cart-badge').forEach(function (badge) {
@@ -300,6 +320,7 @@
 
   let toastTimer = null;
 
+  // Menampilkan notifikasi toast singkat di pojok bawah dengan tautan opsional ke keranjang
   function showToast(message, showCartLink) {
     let toast = document.getElementById('frayo-toast');
     if (!toast) {
@@ -318,7 +339,7 @@
 
     if (showCartLink !== false) {
       const link = document.createElement('a');
-      link.href = 'keranjang.html';
+      link.href = PAGE_PREFIX + 'keranjang.html';
       link.className = 'frayo-toast-link';
       link.textContent = 'Lihat keranjang';
       toast.appendChild(link);
@@ -334,6 +355,7 @@
     }, 3200);
   }
 
+  // Menambahkan produk (berdasarkan slug & ukuran) ke keranjang; menambah qty jika sudah ada
   function addItem(slug, size, qty, opts) {
     const product = CATALOG[slug];
     if (!product) return false;
@@ -359,6 +381,7 @@
     return true;
   }
 
+  // Mengubah jumlah barang tertentu; menghapus item otomatis jika qty <= 0
   function updateQty(slug, size, nextQty) {
     const items = getItems();
     const target = items.find(function (item) {
@@ -376,6 +399,7 @@
     saveItems(items);
   }
 
+  // Menghapus satu item produk berdasarkan kombinasi slug dan ukuran
   function removeItem(slug, size) {
     const items = getItems().filter(function (item) {
       return !(item.slug === slug && item.size === size);
@@ -383,11 +407,15 @@
     saveItems(items);
   }
 
+  // Mengosongkan seluruh isi keranjang belanja
   function clear() {
     saveItems([]);
   }
 
+  // Mengekspor API keranjang dan katalog ke scope global agar dipakai halaman lain
   window.FrayoCart = {
+    ASSET_PREFIX: ASSET_PREFIX,
+    PAGE_PREFIX: PAGE_PREFIX,
     CATALOG: CATALOG,
     SHIPPING_ESTIMATE: SHIPPING_ESTIMATE,
     formatRupiah: formatRupiah,
@@ -403,6 +431,7 @@
     showToast: showToast
   };
 
+  // Sinkronisasi awal badge dan dengarkan perubahan keranjang dari tab browser lain
   syncBadges();
   window.addEventListener('storage', function (e) {
     if (e.key === STORAGE_KEY) syncBadges();

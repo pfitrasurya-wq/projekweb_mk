@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Checkout (Langkah 1 & Konfirmasi Pesanan)
-   (user/css/checkout.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Halaman Checkout (user/css/checkout.css)
+   Menggunakan variabel desain dari index.css untuk formulir penerima,
+   kartu pilihan pengiriman & pembayaran, ringkasan sticky, dan panel sukses.
    ========================================================================== */
 
 .site-header--bordered {
@@ -54,7 +55,7 @@
   color: var(--text-primary);
 }
 
-/* 2-Column Layout */
+/* Tata letak 2 kolom: formulir checkout & ringkasan */
 .checkout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -101,7 +102,7 @@
   flex-shrink: 0;
 }
 
-/* Form Fields */
+/* Gaya input formulir penerima */
 .checkout-form-grid {
   display: flex;
   flex-direction: column;
@@ -154,7 +155,7 @@
   box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
 }
 
-/* Shipping & Payment Option Cards */
+/* Kartu radio pilihan metode pengiriman & pembayaran */
 .option-stack {
   display: flex;
   flex-direction: column;
@@ -269,7 +270,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Right Sticky Summary Card */
+/* Kartu ringkasan belanja sticky di kolom kanan */
 .checkout-summary-card {
   position: sticky;
   top: 88px;
@@ -444,7 +445,7 @@
   cursor: not-allowed;
 }
 
-/* Order Success Panel (Langkah 2) */
+/* Panel tampilan setelah pesanan berhasil dibuat */
 .checkout-success {
   max-width: 600px;
   margin: 0 auto;
@@ -569,7 +570,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 960px) {

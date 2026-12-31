@@ -1,6 +1,7 @@
 /* ==========================================================================
-   FRAYO — Konfirmasi Pesanan & Instruksi Pembayaran
-   (user/css/konfirmasi-pesanan.css — extends dashboard.css design tokens)
+   FRAYO — Stylesheet Konfirmasi Pesanan (user/css/konfirmasi-pesanan.css)
+   Menggunakan variabel desain dari index.css untuk header status pesanan,
+   kartu instruksi pembayaran, tombol salin rekening, dan tombol konfirmasi.
    ========================================================================== */
 
 .site-header--bordered {
@@ -17,7 +18,7 @@
   margin-inline: auto;
 }
 
-/* Hero Status Header */
+/* Bagian header status konfirmasi pesanan */
 .confirm-hero {
   text-align: center;
   margin-bottom: clamp(28px, 4vw, 40px);
@@ -68,7 +69,7 @@
   margin-top: 10px;
 }
 
-/* Payment Instruction Card */
+/* Kartu instruksi dan tujuan pembayaran */
 .payment-card {
   background-color: var(--bg-white);
   border: 1px solid #eaeae8;
@@ -190,7 +191,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Action Buttons */
+/* Tombol aksi bawah (konfirmasi bayar & lihat status pesanan) */
 .confirm-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -241,7 +242,7 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Aturan Responsif (Mobile <= 720px)
    ========================================================================== */
 
 @media (max-width: 720px) {

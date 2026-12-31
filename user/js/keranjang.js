@@ -1,7 +1,13 @@
+/* ==========================================================================
+   FRAYO — Halaman Keranjang Belanja (user/js/keranjang.js)
+   Merender daftar produk di keranjang (mode kosong vs berisi), menghitung
+   subtotal dan estimasi ongkos kirim, serta menangani perubahan jumlah & hapus item.
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
+  // Referensi elemen DOM untuk status kosong/terisi, daftar barang, dan ringkasan harga
   const emptyEl = document.getElementById('cart-empty');
   const filledEl = document.getElementById('cart-filled');
   const listEl = document.getElementById('cart-items-list');
@@ -10,11 +16,13 @@
   const totalEl = document.getElementById('summary-total');
   const checkoutBtn = document.getElementById('checkout-btn');
 
+  // Ikon tempat sampah untuk tombol hapus item
   const TRASH_SVG =
     '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
     '<path d="M2.5 4.25H13.5M6 4.25V2.75H10V4.25M4.25 4.25L4.85 13.25H11.15L11.75 4.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
     '</svg>';
 
+  // Merender ulang tampilan keranjang sesuai data terbaru di FrayoCart
   function render() {
     const items = store.getItems();
     const totalQty = store.getCount();
@@ -73,6 +81,7 @@
     if (totalEl) totalEl.textContent = store.formatRupiah(estimate);
   }
 
+  // Delegasi event klik untuk tombol kurangi (-), tambah (+), dan hapus item di keranjang
   if (listEl) {
     listEl.addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-action]');
@@ -101,6 +110,7 @@
     });
   }
 
+  // Arahkan ke halaman checkout jika keranjang tidak kosong
   if (checkoutBtn) {
     checkoutBtn.addEventListener('click', function () {
       const totalQty = store.getCount();
@@ -109,6 +119,7 @@
     });
   }
 
+  // Perbarui daftar otomatis apabila keranjang berubah dari tab browser lain
   window.addEventListener('storage', render);
   render();
 })();

@@ -1,7 +1,13 @@
+/* ==========================================================================
+   FRAYO — Halaman Katalog Produk (user/js/katalog.js)
+   Mengatur filter kategori (tab & URL hash), rentang harga, pencarian live
+   (termasuk query ?q= dari header), pengurutan produk, dan render grid kartu.
+   ========================================================================== */
 (function () {
   const store = window.FrayoCart;
   if (!store) return;
 
+  // Referensi elemen DOM untuk grid produk, jumlah hasil, urutan, filter, dan pencarian
   const gridEl = document.querySelector('.catalog-grid');
   const countEl = document.querySelector('.catalog-count');
   const sortEl = document.querySelector('.sort-select');
@@ -15,11 +21,13 @@
   const CARD_STAR_PATH =
     '<path d="M7 1.2L8.75 4.75L12.65 5.32L9.82 8.07L10.49 11.95L7 10.12L3.51 11.95L4.18 8.07L1.35 5.32L5.25 4.75L7 1.2Z"/>';
 
+  // State aktif filter dan pengurutan pada katalog
   let activeCategory = 'semua';
   let activePrice = 'semua';
   let activeQuery = '';
   let activeSort = 'terbaru';
 
+  // Membaca parameter pencarian awal (?q=...) dari URL jika dikirim dari halaman lain
   const params = new URLSearchParams(window.location.search);
   const initialQuery = params.get('q');
   if (initialQuery) {
@@ -27,6 +35,7 @@
     if (searchInput) searchInput.value = initialQuery.trim();
   }
 
+  // Membaca kategori awal dari hash URL (#kaos, #kemeja, #polo, #hoodie)
   function categoryFromHash() {
     const hash = window.location.hash.replace('#', '').toLowerCase();
     if (['kaos', 'kemeja', 'polo', 'hoodie'].indexOf(hash) !== -1) {
@@ -37,6 +46,7 @@
 
   activeCategory = categoryFromHash();
 
+  // Menghasilkan markup SVG bintang rating (mendukung bintang penuh, setengah, dan kosong)
   function renderStars(rating) {
     if (!rating) return '';
     let html = '';
@@ -62,6 +72,7 @@
     );
   }
 
+  // Menyaring dan mengurutkan daftar produk sesuai filter yang sedang aktif
   function getFilteredProducts() {
     const list = Object.keys(store.CATALOG).map(function (key) {
       return store.CATALOG[key];
@@ -94,6 +105,7 @@
     return filtered;
   }
 
+  // Menyelaraskan status aktif (kelas CSS & aria-selected) pada tombol tab kategori
   function syncCategoryTabUI() {
     categoryTabs.forEach(function (tab) {
       const href = tab.getAttribute('href') || '';
@@ -104,6 +116,7 @@
     });
   }
 
+  // Merender ulang grid produk, jumlah hasil, atau tampilan kosong (empty state) beserta tombol reset
   function render() {
     syncCategoryTabUI();
     const products = getFilteredProducts();
@@ -159,6 +172,7 @@
     }).join('');
   }
 
+  // Event listener klik tab kategori dan sinkronisasi URL hash
   categoryTabs.forEach(function (tab) {
     tab.addEventListener('click', function (e) {
       e.preventDefault();
@@ -169,6 +183,7 @@
     });
   });
 
+  // Event listener perubahan filter rentang harga
   priceRadios.forEach(function (radio) {
     radio.addEventListener('change', function () {
       if (radio.checked) {
@@ -178,6 +193,7 @@
     });
   });
 
+  // Event listener perubahan urutan (terbaru, harga terendah/tertinggi, rating)
   if (sortEl) {
     sortEl.addEventListener('change', function () {
       activeSort = sortEl.value;
@@ -185,6 +201,7 @@
     });
   }
 
+  // Event listener pencarian teks secara langsung (live search) dan saat form disubmit
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       activeQuery = searchInput.value.trim().toLowerCase();
@@ -192,6 +209,7 @@
     });
   }
 
+  // Menangani submit form pencarian agar halaman tidak melakukan reload
   if (searchForm) {
     searchForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -202,6 +220,7 @@
     });
   }
 
+  // Menyesuaikan ulang tampilan saat hash URL berubah (misal tombol Back/Forward browser)
   window.addEventListener('hashchange', function () {
     activeCategory = categoryFromHash();
     render();
